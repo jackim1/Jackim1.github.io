@@ -143,6 +143,27 @@
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
     .tag { padding: 4px 9px; background: var(--paper); border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font-size: 12px; }
 
+    .game-overview { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 42px; align-items: start; }
+    .game-counts { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line-strong); }
+    .game-count { appearance: none; width: 100%; padding: 24px 14px 24px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .game-count:nth-child(even) { padding-left: 22px; border-left: 1px solid var(--line); }
+    .game-count strong { display: block; font-size: 27px; line-height: 1.1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .game-count span { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; }
+    .game-count:hover strong, .game-count[aria-pressed="true"] strong { color: var(--blue); }
+    .game-count[aria-pressed="true"] { background: var(--blue-soft); }
+    .game-note { margin: 17px 0 0; color: var(--soft); font-size: 12px; }
+    .game-list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 13px; border-bottom: 1px solid var(--line-strong); }
+    .game-list-head h3 { margin: 0; font-size: 17px; }
+    .game-list-head span { color: var(--soft); font-size: 12px; }
+    .game-list { border-top: 1px solid var(--line-strong); }
+    .game-entry { display: grid; grid-template-columns: minmax(150px, .8fr) minmax(0, 1.2fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .game-entry h3 { margin: 0; font-size: 16px; letter-spacing: -.02em; }
+    .game-entry p { margin: 3px 0 0; color: var(--soft); font-size: 12px; }
+    .game-depth { color: var(--muted); font-size: 13px; }
+    .game-status { display: inline-block; margin-left: 7px; color: var(--green); font-size: 11px; font-weight: 700; }
+    .game-more { width: 100%; margin-top: 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--ink); font: inherit; font-size: 13px; font-weight: 680; cursor: pointer; }
+    .game-more:hover { border-color: var(--blue); color: var(--blue); }
+
     .cases { display: grid; gap: 18px; }
     details.case { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
     details.case[open] { border-color: var(--line-strong); }
@@ -216,13 +237,18 @@
     .skill-row p + p { margin-top: 7px; }
     .tool-line { color: var(--soft) !important; font-size: 13px; }
 
-    .contact { background: var(--navy); color: #fff; }
+    main section.contact { background: var(--navy); color: #fff; }
     .contact .section-head { margin-bottom: 34px; }
     .contact .section-number, .contact .lead { color: #aebdcb; }
     .contact h2 { color: #fff; }
     .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,.25); }
     .contact-card p { margin: 0; color: #cbd6e0; }
-    .contact-card a { color: #fff; font-size: clamp(20px, 3vw, 30px); font-weight: 700; text-underline-offset: 6px; }
+    .contact-email { display: block; margin-top: 5px; color: #fff; font-size: 15px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .contact-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid #fff; border-radius: 7px; background: #fff; color: var(--navy); font-size: 13px; font-weight: 720; text-decoration: none; }
+    .contact-button.secondary { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+    .contact-button:hover { background: #e8f1f8; }
+    .contact-button.secondary:hover { background: rgba(255,255,255,.08); border-color: #fff; }
     footer { padding: 25px 0; background: #0d1827; color: #8394a5; font-size: 12px; }
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
 
@@ -239,6 +265,7 @@
       .identity { grid-template-columns: 1fr; }
       .identity-copy { max-width: 660px; }
       .impact { grid-template-columns: 1fr; gap: 8px; }
+      .game-overview { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
@@ -257,6 +284,7 @@
       .impact-grid, .deliverables { grid-template-columns: 1fr; }
       .impact:nth-child(odd), .impact:nth-child(even) { padding: 25px 0; border-left: 0; }
       .job { gap: 14px; }
+      .game-entry { grid-template-columns: 1fr; gap: 5px; }
       summary { grid-template-columns: 38px minmax(0, 1fr) 28px; gap: 10px; padding: 22px 18px; }
       .case-body { padding: 0 18px 24px; }
       .workflow { padding: 16px; }
@@ -281,7 +309,7 @@
 
     @media print {
       .nav, .skip { display: none; }
-      .hero, .contact { background: #fff; color: #000; }
+      .hero, main section.contact { background: #fff; color: #000; }
       .hero *, .contact *, .hero .eyebrow, .contact .lead { color: #000 !important; }
       .hero { padding-top: 40px; }
       .reveal { opacity: 1; transform: none; }
@@ -301,6 +329,7 @@
         <a href="#career">경력</a>
         <a href="#cases">사례</a>
         <a href="#deliverables">산출물</a>
+        <a href="#games">게임 경험</a>
         <a href="#contact">연락처</a>
       </div>
     </div>
@@ -589,18 +618,53 @@
       </div>
     </section>
 
+    <section id="games">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="section-number">07 / GAME EXPERIENCE</div>
+          <div>
+            <h2>장르와 플랫폼을 가로지른 플레이 경험</h2>
+            <p class="lead">게임 수를 나열하기보다 얼마나 깊게 플레이했는지를 보여주는 것이 중요합니다. 장기 라이브 서비스, 고난도 도전, 다회차와 수집 완료 경험을 중심으로 정리했습니다.</p>
+          </div>
+        </div>
+        <div class="game-overview">
+          <div>
+            <div class="game-counts" aria-label="플랫폼별 게임 플레이 기록">
+              <button class="game-count" type="button" data-platform="pc" aria-pressed="true"><strong>64</strong><span>PC · Steam · Stove</span></button>
+              <button class="game-count" type="button" data-platform="ps" aria-pressed="false"><strong>28</strong><span>PlayStation</span></button>
+              <button class="game-count" type="button" data-platform="mobile" aria-pressed="false"><strong>13</strong><span>Mobile</span></button>
+              <button class="game-count" type="button" data-platform="switch" aria-pressed="false"><strong>8</strong><span>Nintendo Switch</span></button>
+            </div>
+            <p class="game-note">2026년 8월 기준 자체 기록 113개. 동일 타이틀의 플랫폼별 기록은 각각 포함했습니다.</p>
+          </div>
+          <div>
+            <div class="game-list-head">
+              <h3 id="gameListTitle">PC 플레이 기록</h3>
+              <span id="gameListCount">64개</span>
+            </div>
+            <div class="game-list" id="gameList" aria-live="polite"></div>
+            <button class="game-more" id="gameMore" type="button">PC 기록 전체 보기</button>
+            <noscript><p class="game-note">게임 목록을 보려면 JavaScript를 활성화해 주세요.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <div class="wrap reveal">
         <div class="section-head">
-          <div class="section-number">07 / CONTACT</div>
+          <div class="section-number">08 / CONTACT</div>
           <div>
             <h2>게임을 직접 확인할 시간을 더 잘 확보하는 QA</h2>
             <p class="lead">라이브 게임 QA 운영, 테스트 설계, 프로세스 개선 경험에 관해 이야기 나눌 수 있습니다.</p>
           </div>
         </div>
         <div class="contact-card">
-          <p>김진영 · Game QA Engineer</p>
-          <a href="mailto:ssun0749a@naver.com">ssun0749a@naver.com</a>
+          <p>김진영 · Game QA Engineer<a class="contact-email" href="mailto:ssun0749a@naver.com">ssun0749a@naver.com</a></p>
+          <div class="contact-actions">
+            <a class="contact-button" href="mailto:ssun0749a@naver.com?subject=Game%20QA%20포트폴리오%20문의">이메일로 연락하기</a>
+            <a class="contact-button secondary" href="mailto:ssun0749a@naver.com?subject=이력서%20요청&body=안녕하세요.%20포트폴리오를%20보고%20이력서를%20요청드립니다.">이력서 요청하기</a>
+          </div>
         </div>
       </div>
     </section>
@@ -610,8 +674,70 @@
     <div class="wrap footer-inner"><span>© <span id="year">2026</span> 김진영</span><span>측정한 것과 직접 수행한 범위만 기록했습니다.</span></div>
   </footer>
 
+  <script src="assets/data/games-data.js"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const platformLabels = { pc: "PC", ps: "PlayStation", mobile: "Mobile", switch: "Nintendo Switch" };
+    const gameButtons = [...document.querySelectorAll(".game-count")];
+    const gameList = document.getElementById("gameList");
+    const gameListTitle = document.getElementById("gameListTitle");
+    const gameListCount = document.getElementById("gameListCount");
+    const gameMore = document.getElementById("gameMore");
+    let activePlatform = "pc";
+    let showAllGames = false;
+
+    function createGameEntry(game) {
+      const article = document.createElement("article");
+      article.className = "game-entry";
+
+      const headingWrap = document.createElement("div");
+      const heading = document.createElement("h3");
+      heading.textContent = game.title;
+      const platform = document.createElement("p");
+      platform.textContent = [game.source, game.genre].filter(Boolean).join(" · ");
+      headingWrap.append(heading, platform);
+
+      const depth = document.createElement("div");
+      depth.className = "game-depth";
+      const details = [game.duration, game.progress].filter((value) => value && value !== "-");
+      depth.textContent = details.length ? details.join(" · ") : "플레이 기록";
+      if (game.recent) {
+        const recent = document.createElement("span");
+        recent.className = "game-status";
+        recent.textContent = "최근 플레이";
+        depth.append(recent);
+      }
+
+      article.append(headingWrap, depth);
+      return article;
+    }
+
+    function renderGames() {
+      const games = (window.GAME_DATA || []).filter((game) => game.platform === activePlatform);
+      const visibleGames = showAllGames ? games : games.slice(0, 8);
+      gameList.replaceChildren(...visibleGames.map(createGameEntry));
+      gameListTitle.textContent = platformLabels[activePlatform] + " 플레이 기록";
+      gameListCount.textContent = games.length + "개";
+      gameMore.hidden = games.length <= 8;
+      gameMore.textContent = showAllGames
+        ? "목록 줄이기"
+        : platformLabels[activePlatform] + " 기록 전체 보기 (" + games.length + ")";
+    }
+
+    gameButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activePlatform = button.dataset.platform;
+        showAllGames = false;
+        gameButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        renderGames();
+      });
+    });
+    gameMore.addEventListener("click", () => {
+      showAllGames = !showAllGames;
+      renderGames();
+    });
+    renderGames();
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const reveals = document.querySelectorAll(".reveal");
