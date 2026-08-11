@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>김진영 · Game QA Engineer</title>
+  <meta name="description" content="6년 이상의 PC MMORPG·모바일 게임 QA 경험을 바탕으로 테스트 운영과 QA 프로세스를 개선해 온 김진영의 포트폴리오입니다.">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="김진영 · Game QA Engineer">
+  <meta property="og:description" content="라이브 게임 QA 운영, 테스트 설계, 프로세스 개선 사례를 정리한 포트폴리오">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --paper: #f6f5f1;
+      --surface: #ffffff;
+      --ink: #16191d;
+      --muted: #5d6670;
+      --soft: #8a929b;
+      --line: #d9dcd8;
+      --line-strong: #b8beba;
+      --navy: #122033;
+      --navy-soft: #1b3049;
+      --blue: #286fa8;
+      --blue-soft: #e8f1f8;
+      --green: #2c684e;
+      --green-soft: #e8f2ec;
+      --amber: #8a5a18;
+      --amber-soft: #f6eedf;
+      --max: 1120px;
+      --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: -.012em;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #77b9ec; outline-offset: 3px; border-radius: 4px; }
+    .skip {
+      position: fixed; top: 8px; left: 8px; z-index: 1000;
+      padding: 10px 14px; background: var(--surface); border: 1px solid var(--line-strong);
+      transform: translateY(-150%); transition: transform .15s;
+    }
+    .skip:focus { transform: translateY(0); }
+    .wrap { width: min(calc(100% - 48px), var(--max)); margin-inline: auto; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(246, 245, 241, .94);
+      border-bottom: 1px solid rgba(184, 190, 186, .75);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      width: min(calc(100% - 48px), var(--max)); height: 64px; margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { text-decoration: none; font-weight: 760; letter-spacing: -.03em; white-space: nowrap; }
+    .brand span { color: var(--blue); font-weight: 650; margin-left: 7px; }
+    .nav-links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      padding: 8px 10px; border-radius: 6px; color: var(--muted);
+      font-size: 13px; font-weight: 620; text-decoration: none; white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a[aria-current="true"] { background: var(--surface); color: var(--ink); }
+
+    .hero { background: var(--navy); color: #fff; padding: 96px 0 52px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, .65fr); gap: 72px; align-items: end; }
+    .eyebrow {
+      margin: 0 0 18px; color: var(--blue); font-size: 12px; font-weight: 760;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .hero .eyebrow { color: #8fc5ed; }
+    h1 { margin: 0; font-size: clamp(42px, 7vw, 76px); line-height: .98; letter-spacing: -.055em; font-weight: 760; }
+    .role { display: block; margin-top: 18px; color: #b7c8d9; font-size: clamp(18px, 2.4vw, 25px); font-weight: 550; letter-spacing: -.02em; }
+    .hero-copy { max-width: 690px; margin: 34px 0 0; color: #d9e1e9; font-size: clamp(17px, 2vw, 20px); line-height: 1.65; }
+    .hero-copy strong { color: #fff; font-weight: 700; }
+    .hero-note { margin: 20px 0 0; color: #9fb1c3; font-size: 14px; }
+    .hero-side { border-top: 1px solid rgba(255,255,255,.28); padding-top: 22px; }
+    .hero-side p { margin: 0 0 20px; color: #c9d5e0; font-size: 14px; }
+    .hero-side a {
+      display: inline-flex; align-items: center; gap: 8px; color: #fff;
+      font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 5px;
+    }
+    .stats {
+      grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr);
+      margin-top: 48px; border-top: 1px solid rgba(255,255,255,.2);
+    }
+    .stat { padding: 24px 24px 2px 0; }
+    .stat + .stat { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.2); }
+    .stat strong { display: block; color: #fff; font-size: clamp(22px, 3vw, 30px); line-height: 1.15; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 8px; color: #9fb1c3; font-size: 12px; line-height: 1.45; }
+
+    main section { padding: 96px 0; }
+    main section:nth-of-type(even) { background: var(--surface); }
+    .section-head { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; margin-bottom: 52px; }
+    .section-number { color: var(--soft); font-size: 12px; font-weight: 720; letter-spacing: .12em; }
+    h2 { margin: 0; font-size: clamp(30px, 4.5vw, 48px); line-height: 1.15; letter-spacing: -.045em; font-weight: 730; }
+    .lead { max-width: 720px; margin: 18px 0 0; color: var(--muted); font-size: 17px; }
+    .lead strong { color: var(--ink); }
+
+    .identity {
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+      gap: 32px; align-items: start;
+    }
+    .identity-statement { margin: 0; font-size: clamp(25px, 3.6vw, 39px); line-height: 1.35; letter-spacing: -.035em; font-weight: 680; }
+    .identity-copy { margin: 0; padding-left: 28px; border-left: 2px solid var(--blue); color: var(--muted); }
+    .identity-copy p { margin: 0 0 14px; }
+    .identity-copy p:last-child { margin-bottom: 0; }
+
+    .impact-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line-strong); }
+    .impact { display: grid; grid-template-columns: 160px 1fr; gap: 28px; padding: 30px 0; border-bottom: 1px solid var(--line); }
+    .impact:nth-child(odd) { padding-right: 34px; }
+    .impact:nth-child(even) { padding-left: 34px; border-left: 1px solid var(--line); }
+    .impact strong { color: var(--blue); font-size: 29px; line-height: 1.15; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .impact p { margin: 0; color: var(--muted); }
+    .impact p b { display: block; color: var(--ink); margin-bottom: 3px; }
+
+    .timeline { border-top: 1px solid var(--line-strong); }
+    .job { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; padding: 38px 0; border-bottom: 1px solid var(--line); }
+    .job-date { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+    .job-date strong { display: block; color: var(--ink); font-size: 16px; }
+    .job h3 { margin: 0; font-size: 23px; letter-spacing: -.025em; }
+    .job-role { margin: 4px 0 16px; color: var(--blue); font-size: 14px; font-weight: 680; }
+    .job ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    .job li + li { margin-top: 7px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .tag { padding: 4px 9px; background: var(--paper); border: 1px solid var(--line); border-radius: 5px; color: var(--muted); font-size: 12px; }
+
+    .cases { display: grid; gap: 18px; }
+    details.case { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+    details.case[open] { border-color: var(--line-strong); }
+    summary {
+      list-style: none; display: grid; grid-template-columns: 58px minmax(0, 1fr) 32px;
+      align-items: start; gap: 18px; padding: 26px 28px; cursor: pointer;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .case-no { color: var(--soft); font-size: 13px; font-weight: 700; }
+    summary h3 { margin: 0; font-size: 21px; letter-spacing: -.025em; }
+    summary p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .case-toggle { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); transition: transform .2s; }
+    details[open] .case-toggle { transform: rotate(45deg); }
+    .case-body { padding: 2px 28px 30px 104px; }
+    .workflow {
+      margin: 0 0 24px; padding: 20px; background: var(--paper);
+      border: 1px solid var(--line); border-radius: 8px;
+    }
+    .workflow-title {
+      margin: 0 0 13px; color: var(--soft); font-size: 11px;
+      font-weight: 740; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .workflow ol {
+      display: grid; grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+      gap: 24px; margin: 0; padding: 0; list-style: none; counter-reset: flow;
+    }
+    .workflow li {
+      position: relative; min-height: 76px; padding: 14px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 7px;
+      color: var(--ink); font-size: 13px; font-weight: 670; line-height: 1.4;
+      counter-increment: flow;
+    }
+    .workflow li::before {
+      content: "0" counter(flow); display: block; margin-bottom: 7px;
+      color: var(--blue); font-size: 10px; font-weight: 760; letter-spacing: .08em;
+    }
+    .workflow li:not(:last-child)::after {
+      content: "→"; position: absolute; top: 50%; right: -18px;
+      color: var(--soft); font-size: 15px; transform: translateY(-50%);
+    }
+    .workflow li.qa-step { border-color: #9ab9aa; background: var(--green-soft); }
+    .workflow li.output-step { border-color: #a8c6dc; background: var(--blue-soft); }
+    .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 32px; border-top: 1px solid var(--line); }
+    .case-item { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .case-item h4 { margin: 0 0 8px; color: var(--blue); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .case-item p { margin: 0; color: var(--muted); font-size: 14px; }
+    .reflection { grid-column: 1 / -1; background: var(--blue-soft); margin-top: 20px; padding: 20px 22px; border: 0; }
+    .reflection h4 { color: var(--ink); }
+
+    .deliverables { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .deliverable { display: flex; flex-direction: column; min-height: 270px; padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+    .deliverable-kicker { margin: 0 0 16px; color: var(--green); font-size: 12px; font-weight: 730; letter-spacing: .08em; }
+    .deliverable h3 { margin: 0; font-size: 21px; letter-spacing: -.025em; }
+    .deliverable > p { margin: 10px 0 20px; color: var(--muted); font-size: 14px; }
+    .deliverable dl { display: grid; grid-template-columns: 62px 1fr; gap: 7px 12px; margin: 0 0 24px; font-size: 13px; }
+    .deliverable dt { color: var(--soft); }
+    .deliverable dd { margin: 0; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 13px;
+      border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface);
+      color: var(--ink); font-size: 13px; font-weight: 680; text-decoration: none;
+    }
+    .button:hover { border-color: var(--blue); color: var(--blue); }
+    .deliverable-note { grid-column: 1 / -1; margin: 4px 0 0; color: var(--soft); font-size: 13px; }
+
+    .skill-groups { border-top: 1px solid var(--line-strong); }
+    .skill-row { display: grid; grid-template-columns: 220px 1fr; gap: 36px; padding: 27px 0; border-bottom: 1px solid var(--line); }
+    .skill-row h3 { margin: 0; font-size: 17px; letter-spacing: -.02em; }
+    .skill-row p { margin: 0; color: var(--muted); }
+    .skill-row p + p { margin-top: 7px; }
+    .tool-line { color: var(--soft) !important; font-size: 13px; }
+
+    .contact { background: var(--navy); color: #fff; }
+    .contact .section-head { margin-bottom: 34px; }
+    .contact .section-number, .contact .lead { color: #aebdcb; }
+    .contact h2 { color: #fff; }
+    .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,.25); }
+    .contact-card p { margin: 0; color: #cbd6e0; }
+    .contact-card a { color: #fff; font-size: clamp(20px, 3vw, 30px); font-weight: 700; text-underline-offset: 6px; }
+    footer { padding: 25px 0; background: #0d1827; color: #8394a5; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+
+    .reveal { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .hero-side { max-width: 520px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.2); margin-top: 20px; padding-top: 22px; }
+      .stat:nth-child(4) { border-top: 1px solid rgba(255,255,255,.2); margin-top: 20px; padding-top: 22px; }
+      .section-head, .job, .skill-row { grid-template-columns: 160px minmax(0, 1fr); }
+      .identity { grid-template-columns: 1fr; }
+      .identity-copy { max-width: 660px; }
+      .impact { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap, .nav-inner { width: min(calc(100% - 32px), var(--max)); }
+      .brand span { display: none; }
+      .nav-links a { padding-inline: 8px; }
+      .hero { padding: 70px 0 38px; }
+      .hero-copy { margin-top: 26px; }
+      .stats { margin-top: 36px; }
+      .stat { padding-right: 12px; }
+      .stat + .stat { padding-left: 12px; }
+      main section { padding: 72px 0; }
+      .section-head, .job, .skill-row { grid-template-columns: 1fr; gap: 12px; }
+      .section-head { margin-bottom: 34px; }
+      .identity-copy { padding-left: 20px; }
+      .impact-grid, .deliverables { grid-template-columns: 1fr; }
+      .impact:nth-child(odd), .impact:nth-child(even) { padding: 25px 0; border-left: 0; }
+      .job { gap: 14px; }
+      summary { grid-template-columns: 38px minmax(0, 1fr) 28px; gap: 10px; padding: 22px 18px; }
+      .case-body { padding: 0 18px 24px; }
+      .workflow { padding: 16px; }
+      .workflow ol { grid-template-columns: 1fr; gap: 20px; }
+      .workflow li { min-height: 0; }
+      .workflow li:not(:last-child)::after {
+        content: "↓"; top: auto; right: 50%; bottom: -19px;
+        transform: translateX(50%);
+      }
+      .case-grid { grid-template-columns: 1fr; }
+      .reflection { grid-column: 1; }
+      .deliverable { min-height: 0; padding: 22px; }
+      .deliverable-note { grid-column: 1; }
+      .contact-card, .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media print {
+      .nav, .skip { display: none; }
+      .hero, .contact { background: #fff; color: #000; }
+      .hero *, .contact *, .hero .eyebrow, .contact .lead { color: #000 !important; }
+      .hero { padding-top: 40px; }
+      .reveal { opacity: 1; transform: none; }
+      details.case:not([open]) > *:not(summary) { display: block; }
+      main section { padding: 45px 0; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 바로가기</a>
+
+  <nav class="nav" aria-label="주요 섹션">
+    <div class="nav-inner">
+      <a class="brand" href="#top">김진영 <span>Game QA</span></a>
+      <div class="nav-links">
+        <a href="#identity">업무 기준</a>
+        <a href="#career">경력</a>
+        <a href="#cases">사례</a>
+        <a href="#deliverables">산출물</a>
+        <a href="#contact">연락처</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Game Quality Assurance</p>
+        <h1>김진영<span class="role">Game QA Engineer</span></h1>
+        <p class="hero-copy">
+          작동 여부를 확인하는 데서 멈추지 않고,
+          <strong>플레이어가 겪을 불편과 운영 과정에서 반복될 문제</strong>까지 살핍니다.
+          6년 이상의 라이브 QA 경험으로 테스트를 설계하고, 반복 검수는 줄여 게임을 직접 확인할 시간을 확보해 왔습니다.
+        </p>
+        <p class="hero-note">자동화는 QA의 판단을 대신하지 않습니다. 판단 전에 반복되는 일을 덜어내는 도구로 사용합니다.</p>
+      </div>
+      <aside class="hero-side" aria-label="포트폴리오 안내">
+        <p>PC MMORPG와 모바일 게임의 개발·라이브 QA, 한국·일본 서비스 검증, QA 일정과 이슈 운영 경험을 정리했습니다.</p>
+        <a href="#career">경력부터 보기 <span aria-hidden="true">↓</span></a>
+      </aside>
+      <div class="stats" aria-label="주요 경력 지표">
+        <div class="stat"><strong>6+ Years</strong><span>Game QA Experience</span></div>
+        <div class="stat"><strong>3,000–4,000</strong><span>Test Cases per Update</span></div>
+        <div class="stat"><strong>200–300</strong><span>Issues per Update</span></div>
+        <div class="stat"><strong>KR / JP</strong><span>Live Service QA</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="identity">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="section-number">01 / QA IDENTITY</div>
+          <div>
+            <h2>게임은 정상적으로 실행된다고 완성되는 것이 아닙니다.</h2>
+          </div>
+        </div>
+        <div class="identity">
+          <p class="identity-statement">기획 의도, 플레이 흐름, 업데이트 이후의 영향 범위까지 확인해야 합니다.</p>
+          <div class="identity-copy">
+            <p>기능이 명세대로 동작하는지 확인하고, 상태 변화와 연계 기능까지 범위를 넓혀 봅니다. 출시를 막을 문제와 이후 추적할 문제를 나누어 일정 안에서 우선순위를 정합니다.</p>
+            <p>반복 작업은 자동화하지만, 확보한 시간은 다시 게임을 직접 플레이하고 판단하는 데 사용합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="section-number">02 / CAREER IMPACT</div>
+          <div>
+            <h2>숫자보다, 그 숫자를 운영한 방식</h2>
+            <p class="lead">대규모 테스트와 이슈를 단순 처리량으로 보지 않았습니다. 변경 범위, 일정, 담당자의 숙련도와 출시 위험을 함께 판단했습니다.</p>
+          </div>
+        </div>
+        <div class="impact-grid">
+          <div class="impact">
+            <strong>6+ Years</strong>
+            <p><b>개발과 라이브 QA</b>PC MMORPG와 모바일 게임에서 기능·개발·FUN·리그레션 QA를 수행했습니다.</p>
+          </div>
+          <div class="impact">
+            <strong>3,000–4,000</strong>
+            <p><b>업데이트 단위 테스트 운영</b>고정 회귀 범위와 변경 사양 범위를 나누고 담당자와 일정을 배정했습니다.</p>
+          </div>
+          <div class="impact">
+            <strong>200–300</strong>
+            <p><b>업데이트 단위 이슈 추적</b>재현 조건과 영향 범위를 확인하고 수정 빌드와 연관 기능까지 이어서 검증했습니다.</p>
+          </div>
+          <div class="impact">
+            <strong>KR / JP</strong>
+            <p><b>양국 라이브 서비스</b>공통 기능과 국가별 데이터, 일정, 빌드 차이를 구분해 확인했습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="career">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="section-number">03 / CAREER</div>
+          <div>
+            <h2>라이브 서비스 안에서 쌓은 QA 경험</h2>
+            <p class="lead">테스트 실행뿐 아니라 기획서 검토, 범위 도출, 일정 산정, 인원 배분, 이슈 추적과 결과 보고까지 업데이트 사이클을 운영했습니다.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="job">
+            <div class="job-date"><strong>LnK로직코리아</strong>2023.01 — 2026.05</div>
+            <div>
+              <h3>PC MMORPG 한국·일본 라이브 서비스 QA</h3>
+              <p class="job-role">QA · 대리</p>
+              <ul>
+                <li>월별 기획서와 개발 일정을 검토하고 QA 대상 기능, 영향 범위, 우선순위를 도출했습니다.</li>
+                <li>업데이트당 3,000~4,000개 테스트 케이스와 200~300건의 이슈를 운영했습니다.</li>
+                <li>빌드 지연 시 출시 차단 가능성이 있는 항목부터 재편성하고, 미확인 범위와 잔여 위험을 결과에 남겼습니다.</li>
+                <li>한국·일본 공통 기능과 국가별 데이터 차이를 구분하고 FUN QA와 리그레션 QA를 함께 수행했습니다.</li>
+              </ul>
+              <div class="tags"><span class="tag">Redmine</span><span class="tag">SVN</span><span class="tag">Notion</span><span class="tag">Excel</span><span class="tag">Google Workspace</span></div>
+            </div>
+          </article>
+          <article class="job">
+            <div class="job-date"><strong>퍼니글루</strong>2020.09 — 2022.12</div>
+            <div>
+              <h3>모바일 게임 QA와 프로젝트 운영</h3>
+              <p class="job-role">Game QA · Project Management</p>
+              <ul>
+                <li>Android·iOS 다기종, 설치와 업데이트, 네트워크 전환, 백그라운드 복귀 등 상태 변화 조건을 검증했습니다.</li>
+                <li>글로벌·동남아 서비스의 언어, 상품, 보상, 이벤트 일정과 운영 데이터를 확인했습니다.</li>
+                <li>프로젝트마다 달랐던 테스트 문서와 버그 리포트 형식을 공통 규격으로 정리했습니다.</li>
+                <li>일부 프로젝트에서 일정 관리와 기획·개발·외부 협력사 조율을 병행했습니다.</li>
+              </ul>
+              <div class="tags"><span class="tag">Mantis</span><span class="tag">Unity</span><span class="tag">Gamepot</span><span class="tag">Notion</span><span class="tag">Trello</span><span class="tag">Figma</span></div>
+            </div>
+          </article>
+          <article class="job">
+            <div class="job-date"><strong>넷마블 IGS</strong>2016.06 — 2017.03</div>
+            <div>
+              <h3>모바일 RPG 기능·밸런스 QA</h3>
+              <p class="job-role">Game QA</p>
+              <ul>
+                <li>캐릭터, 장비, 스킬, 보상 수치와 성장 구간별 밸런스를 검증했습니다.</li>
+                <li>캐릭터와 전략 카드의 상호작용을 테스트하고 직업군별 역할과 전투 체감을 확인했습니다.</li>
+                <li>커뮤니티 동향을 수집해 밸런스 테스트와 콘텐츠 검토 범위에 반영했습니다.</li>
+              </ul>
+              <div class="tags"><span class="tag">리니지2 레볼루션</span><span class="tag">데스티니6</span><span class="tag">스타워즈: 포스 아레나</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="section-number">04 / CASE STUDIES</div>
+          <div>
+            <h2>문제와 판단으로 보는 QA 사례</h2>
+            <p class="lead">사용한 기술보다 먼저, 어떤 상황에서 무엇을 문제로 보고 어떻게 범위를 나눴는지 정리했습니다.</p>
+          </div>
+        </div>
+        <div class="cases">
+          <details class="case" open>
+            <summary>
+              <span class="case-no">01</span>
+              <div><h3>변경이 반복되는 사양과 테스트 운영</h3><p>업데이트 직전까지 바뀌는 사양에서도 검증 범위와 우선순위를 유지한 방식</p></div>
+              <span class="case-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="case-body">
+              <div class="workflow" aria-label="변경 사양 테스트 운영 흐름">
+                <p class="workflow-title">Workflow</p>
+                <ol style="--steps: 4">
+                  <li>기획서·변경 이력 확인</li>
+                  <li>고정 범위와 변경 범위 분리</li>
+                  <li>영향도 기준 우선순위 설정</li>
+                  <li class="output-step">검증 결과·잔여 위험 기록</li>
+                </ol>
+              </div>
+              <div class="case-grid">
+                <div class="case-item"><h4>상황</h4><p>라이브 업데이트 직전까지 기획 수치와 사양이 변경되는 경우가 있었습니다.</p></div>
+                <div class="case-item"><h4>문제</h4><p>전체 테스트 케이스를 매번 다시 수정하면 변경을 놓치기 쉽고 일정도 예측하기 어려웠습니다.</p></div>
+                <div class="case-item"><h4>판단</h4><p>항상 확인해야 하는 범위와 계속 변하는 범위를 분리해야 했습니다.</p></div>
+                <div class="case-item"><h4>실행</h4><p>고정 회귀 체크리스트와 변경 사양용 테스트 케이스를 나누고, 변경 이력을 별도 추적했습니다. 영향 범위가 큰 항목부터 검증했습니다.</p></div>
+                <div class="case-item"><h4>변화</h4><p>업데이트 직전 변경에도 범위를 다시 정리하기 쉬워졌고, 누락 가능성과 일정 혼선을 줄일 수 있었습니다.</p></div>
+                <div class="case-item reflection"><h4>회고</h4><p>좋은 테스트 케이스는 많이 작성된 문서가 아니라, 변경 상황에서도 무엇을 먼저 확인해야 하는지 알려주는 문서라고 생각합니다.</p></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="case">
+            <summary>
+              <span class="case-no">02</span>
+              <div><h3>OCR 기반 아이템 검수</h3><p>반복 비교는 도구에 맡기고 불일치 후보와 최종 판단에 집중한 검수 흐름</p></div>
+              <span class="case-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="case-body">
+              <div class="workflow" aria-label="OCR 기반 아이템 검수 자동화 흐름">
+                <p class="workflow-title">Automation Workflow</p>
+                <ol style="--steps: 5">
+                  <li>인게임 화면 캡처</li>
+                  <li>텍스트·수치 OCR 추출</li>
+                  <li>기준 데이터와 비교</li>
+                  <li class="output-step">불일치·불확실 항목 분류</li>
+                  <li class="qa-step">QA 최종 확인</li>
+                </ol>
+              </div>
+              <div class="case-grid">
+                <div class="case-item"><h4>상황</h4><p>다수의 인게임 아이템 이름, 수치, 옵션, 태그를 기준 데이터와 반복 비교해야 했습니다.</p></div>
+                <div class="case-item"><h4>문제</h4><p>화면과 데이터 시트를 계속 번갈아 확인하면 시간이 오래 걸리고 비슷한 항목에서 실수가 생길 수 있었습니다.</p></div>
+                <div class="case-item"><h4>판단</h4><p>모든 판단을 자동화하기보다 반복 비교만 도구에 맡기고 최종 판단은 QA가 해야 했습니다.</p></div>
+                <div class="case-item"><h4>실행</h4><p>스크린샷의 텍스트와 수치를 추출해 기준 데이터와 비교하고 Pass·Fail 후보를 나눴습니다. OCR 결과는 교차 비교하고 인식이 불확실한 항목을 따로 모았습니다.</p></div>
+                <div class="case-item"><h4>변화</h4><p>모든 항목을 처음부터 읽는 대신 불일치 항목과 인식이 불확실한 항목을 중심으로 확인할 수 있었습니다.</p></div>
+                <div class="case-item reflection"><h4>회고</h4><p>자동화는 QA의 판단을 대신할 때보다, 판단하기 전의 반복 작업을 줄일 때 더 안전하고 실용적이었습니다.</p></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="case">
+            <summary>
+              <span class="case-no">03</span>
+              <div><h3>Slack 기반 사양 검색 보조 도구</h3><p>팀이 이미 사용하는 업무 흐름 안에서 문서 탐색 단계를 줄인 사례</p></div>
+              <span class="case-toggle" aria-hidden="true">+</span>
+            </summary>
+            <div class="case-body">
+              <div class="workflow" aria-label="Slack 기반 사양 검색 흐름">
+                <p class="workflow-title">Search Workflow</p>
+                <ol style="--steps: 5">
+                  <li>Slack에서 질문 입력</li>
+                  <li>사양서·QA 자료 검색</li>
+                  <li>관련 근거 선별</li>
+                  <li class="output-step">근거와 요약 응답</li>
+                  <li class="qa-step">QA가 원문 확인·판단</li>
+                </ol>
+              </div>
+              <div class="case-grid">
+                <div class="case-item"><h4>상황</h4><p>사양서, 테스트 케이스, 이전 이슈가 여러 문서와 저장소에 나뉘어 있었습니다.</p></div>
+                <div class="case-item"><h4>문제</h4><p>간단한 확인에도 여러 파일을 열어야 했고 오래된 내용과 최신 내용을 구분하는 데 시간이 들었습니다.</p></div>
+                <div class="case-item"><h4>판단</h4><p>새 문서 시스템보다 팀이 이미 쓰는 Slack에서 필요한 자료를 찾게 하는 편이 실제 사용성이 높다고 봤습니다.</p></div>
+                <div class="case-item"><h4>실행</h4><p>Slack 명령으로 사양서와 QA 자료를 검색하고 관련 근거와 요약을 함께 보여주는 보조 도구를 구성했습니다.</p></div>
+                <div class="case-item"><h4>변화</h4><p>반복 질문과 문서 탐색 단계를 줄이고 QA 시작 전에 참고 자료를 빠르게 모을 수 있었습니다.</p></div>
+                <div class="case-item reflection"><h4>회고</h4><p>도구의 기능 수보다 실제 업무 흐름 안에 자연스럽게 들어가는지가 더 중요했습니다.</p></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="deliverables">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="section-number">05 / DELIVERABLES</div>
+          <div>
+            <h2>업무를 반복 가능하게 만든 문서와 도구</h2>
+            <p class="lead">결과물은 문서의 양보다 다음 업데이트에서 다시 사용할 수 있는지를 기준으로 정리했습니다. 공개 가능한 샘플만 제공합니다.</p>
+          </div>
+        </div>
+        <div class="deliverables">
+          <article class="deliverable">
+            <p class="deliverable-kicker">PUBLIC SAMPLE · TOOL</p>
+            <h3>아이템 착용·전투 검증 매크로</h3>
+            <p>아이템 소환, 착용, 전투, 해제를 반복하는 수동 조작을 줄이기 위해 만든 AutoHotkey 샘플입니다. 공개 전 실제 아이템 정보는 샘플 값으로 치환했습니다.</p>
+            <dl>
+              <dt>담당</dt><dd>검증 흐름 설계, 좌표 설정, 중단·재개 방식 구성</dd>
+              <dt>도구</dt><dd>AutoHotkey</dd>
+            </dl>
+            <div class="actions">
+              <a class="button" href="assets/ahk/아이템%20테스트_public.txt" target="_blank" rel="noopener">내용 미리보기</a>
+              <a class="button" href="assets/ahk/아이템%20테스트_public.ahk" download>AHK 다운로드</a>
+            </div>
+          </article>
+          <article class="deliverable">
+            <p class="deliverable-kicker">WORKING METHOD · DOCUMENTATION</p>
+            <h3>QA 운영 문서 체계</h3>
+            <p>테스트 케이스, 체크리스트, 버그 리포트, 일정표, 결과 보고서가 같은 기준으로 이어지도록 템플릿과 작성 규칙을 정리했습니다.</p>
+            <dl>
+              <dt>담당</dt><dd>문서 구조, 상태값, 재현 조건, 보고 기준 표준화</dd>
+              <dt>도구</dt><dd>Notion, Excel, Google Sheets, MS Office</dd>
+            </dl>
+            <div class="actions"><span class="button" aria-label="면접 시 설명 가능한 비공개 산출물">면접 시 범위 설명</span></div>
+          </article>
+          <p class="deliverable-note">회사 고유 데이터와 내부 문서는 공개하지 않습니다. 공개 파일은 식별 가능한 값을 제거한 샘플입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="section-number">06 / SKILLS</div>
+          <div>
+            <h2>도구보다 먼저 두는 QA 업무 역량</h2>
+            <p class="lead">숙련도를 별점으로 표시하지 않았습니다. 실제 업무에서 어떤 목적으로 사용했는지 적었습니다.</p>
+          </div>
+        </div>
+        <div class="skill-groups">
+          <div class="skill-row"><h3>QA</h3><div><p>기능 QA, 개발 QA, FUN QA, 리그레션 QA. 정상·예외 흐름, 경계값, 상태 변화, 데이터 저장, 연계 기능과 악용 가능성을 확인합니다.</p></div></div>
+          <div class="skill-row"><h3>Test Management</h3><div><p>기획서와 개발 일정을 바탕으로 범위를 도출하고 일정·난이도·담당자 숙련도에 맞춰 인원을 배분합니다. 출시 차단 이슈와 잔여 위험을 구분합니다.</p><p class="tool-line">Redmine · Mantis · Notion · Trello</p></div></div>
+          <div class="skill-row"><h3>Documentation</h3><div><p>테스트 케이스, 고정 체크리스트, 버그 리포트, QA 결과 보고서의 형식과 상태값을 통일하고 변경 이력을 추적합니다.</p><p class="tool-line">Excel · Google Sheets · MS Office · Notion</p></div></div>
+          <div class="skill-row"><h3>Process Improvement</h3><div><p>프로젝트별로 달랐던 문서와 보고 기준을 공통 규격으로 정리하고, 반복되는 검증 항목을 다음 업데이트에 다시 쓸 수 있는 자산으로 남깁니다.</p></div></div>
+          <div class="skill-row"><h3>Automation</h3><div><p>기준이 명확한 반복 비교와 자료 검색을 자동화합니다. 결과는 불일치 후보와 근거를 중심으로 보여주고 최종 판단은 QA가 수행합니다.</p><p class="tool-line">Python · OCR · n8n · Gemini · Claude · Codex</p></div></div>
+          <div class="skill-row"><h3>Tools</h3><div><p>빌드 확인, 이슈 추적, 데이터 검수, 프로젝트 협업에 필요한 도구를 업무 흐름에 맞춰 사용했습니다.</p><p class="tool-line">Unity · SVN · Gamepot · Slack · Figma · Google Workspace</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <div class="section-number">07 / CONTACT</div>
+          <div>
+            <h2>게임을 직접 확인할 시간을 더 잘 확보하는 QA</h2>
+            <p class="lead">라이브 게임 QA 운영, 테스트 설계, 프로세스 개선 경험에 관해 이야기 나눌 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <p>김진영 · Game QA Engineer</p>
+          <a href="mailto:ssun0749a@naver.com">ssun0749a@naver.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><span>© <span id="year">2026</span> 김진영</span><span>측정한 것과 직접 수행한 범위만 기록했습니다.</span></div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reveals = document.querySelectorAll(".reveal");
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      reveals.forEach((item) => item.classList.add("visible"));
+    } else {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      reveals.forEach((item) => revealObserver.observe(item));
+    }
+
+    const navLinks = [...document.querySelectorAll(".nav-links a")];
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+    if ("IntersectionObserver" in window) {
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => {
+            const active = link.getAttribute("href") === "#" + entry.target.id;
+            if (active) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
+          });
+        });
+      }, { rootMargin: "-25% 0px -65% 0px" });
+      sections.forEach((section) => navObserver.observe(section));
+    }
+  </script>
+</body>
+</html>
