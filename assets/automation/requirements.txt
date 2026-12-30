@@ -1,0 +1,7 @@
+mss
+pyautogui
+pyperclip
+pillow
+numpy
+pytesseract
+easyocr
