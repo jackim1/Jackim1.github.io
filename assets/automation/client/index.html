@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이템 검증용 샘플 클라이언트</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --win: #1b2433; --edge: #e6d5a3; --text: #f4efe0; --dim: #a9b3c2; --slot: #2a3649; --gold: #ffd36b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #10161f; color: var(--text); font: 600 16px/1.45 "Pretendard Variable", Pretendard, system-ui, sans-serif; word-break: keep-all; }
+  .game { position: relative; width: 800px; height: 720px; overflow: hidden; user-select: none; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  .win { position: absolute; background: var(--win); border: 3px solid var(--edge); box-shadow: 0 0 0 3px #0d131c; }
+  .win h2 { margin: 0; padding: 7px 12px; font-size: 15px; background: #26334a; border-bottom: 2px solid #0d131c; display: flex; justify-content: space-between; }
+  .win h2 span { color: var(--dim); font-weight: 500; }
+  .stats { left: 18px; top: 18px; width: 226px; }
+  .stats dl { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; margin: 0; padding: 11px 13px; }
+  .stats dt { color: var(--dim); font-weight: 500; }
+  .stats dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .stats .atk { font-size: 24px; line-height: 1.1; color: var(--gold); }
+  .inven { right: 18px; top: 18px; width: 372px; }
+  .inven[hidden] { display: none; }
+  .inven-body { display: grid; grid-template-columns: 128px 1fr; gap: 12px; padding: 12px; }
+  .slots { display: grid; grid-template-columns: repeat(2, 60px); gap: 8px; align-content: start; }
+  .slot { width: 60px; height: 60px; padding: 0; background: var(--slot); border: 2px solid #46556e; cursor: pointer; }
+  .slot:hover, .slot:focus-visible { border-color: var(--gold); outline: 0; }
+  .slot.equipped { border-color: var(--gold); background: #4a4326; }
+  .slot canvas { position: static; width: 52px; height: 52px; display: block; margin: auto; pointer-events: none; }
+  .tip { min-height: 146px; font-weight: 550; font-size: 18px; }
+  .tip strong { display: block; font-size: 22px; color: var(--gold); line-height: 1.25; }
+  .tip p { margin: 3px 0 0; white-space: nowrap; }
+  .tip .opt { color: #8fd4ff; }
+  .tip .worn { color: var(--dim); }
+  .menu { position: absolute; right: 18px; bottom: 92px; }
+  .menu button { font: inherit; color: var(--text); background: var(--win); border: 3px solid var(--edge); padding: 7px 14px; cursor: pointer; }
+  .chat { left: 18px; right: 18px; bottom: 18px; height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 14px; }
+  .chat label { color: var(--dim); }
+  .chat input { flex: 1; min-width: 0; height: 36px; background: #0f1621; border: 2px solid #46556e; color: var(--text); font: inherit; padding: 0 10px; }
+  .chat input:focus { border-color: var(--gold); outline: 0; }
+  .monster { position: absolute; left: 488px; top: 392px; width: 176px; height: 172px; background: none; border: 0; padding: 0; cursor: crosshair; }
+  .plate { position: absolute; left: 476px; top: 566px; width: 200px; text-align: center; font-size: 14px; text-shadow: 0 1px 0 #0d131c, 0 0 4px #0d131c; pointer-events: none; }
+  .hp { height: 10px; margin-top: 3px; background: #0d131c; padding: 2px; }
+  .hp i { display: block; height: 100%; background: #e5574a; }
+  .log { position: absolute; left: 22px; bottom: 90px; margin: 0; padding: 0; list-style: none; font-size: 14px; font-weight: 500; text-shadow: 0 1px 0 #0d131c, 0 0 5px #0d131c; pointer-events: none; }
+  .pop { position: absolute; left: 520px; width: 112px; text-align: center; font-size: 46px; font-weight: 850; color: #fff; -webkit-text-stroke: 7px #16202e; paint-order: stroke fill; pointer-events: none; font-variant-numeric: tabular-nums; }
+  .notice { max-width: 800px; padding: 14px 18px; color: var(--dim); font-weight: 500; font-size: 14px; }
+  .notice code { color: var(--gold); font: inherit; }
+  .embedded { overflow: hidden; place-items: start; }
+  .embedded .notice { display: none; }
+  @media (max-width: 800px) { body { place-items: start; overflow-x: auto; } }
+</style>
+</head>
+<body>
+<div>
+  <main class="game" aria-label="아이템 검증용 샘플 게임 화면">
+    <canvas id="scene" width="200" height="180" aria-hidden="true"></canvas>
+
+    <section class="win stats" aria-label="캐릭터 정보">
+      <h2>캐릭터 <span id="buildName"></span></h2>
+      <dl>
+        <dt>무기</dt><dd data-testid="weapon">없음</dd>
+        <dt>공격력</dt><dd class="atk" data-testid="attack">10</dd>
+      </dl>
+    </section>
+
+    <section class="win inven" data-testid="inventory" aria-label="인벤토리" hidden>
+      <h2>인벤토리 <span><b data-testid="bag-count">0</b> / 4</span></h2>
+      <div class="inven-body">
+        <div class="slots" id="slots"></div>
+        <div class="tip" id="tip"></div>
+      </div>
+    </section>
+
+    <button class="monster" data-testid="monster" aria-label="훈련용 슬라임 공격"></button>
+    <div class="plate">훈련용 슬라임 <span data-testid="monster-hp">500</span><div class="hp"><i id="hpBar"></i></div></div>
+    <ul class="log" data-testid="combat-log"></ul>
+    <div class="menu"><button type="button" data-testid="open-inventory">인벤토리</button></div>
+    <form class="win chat" id="chat"><label for="cmd">명령</label><input id="cmd" data-testid="command" autocomplete="off" placeholder="@아이템추가 SAMPLE_ITEM_001"></form>
+  </main>
+  <p class="notice">자동화 테스트 연습용으로 만든 샘플입니다. 실제 게임이나 회사 데이터가 아닙니다. 명령창에 <code>@아이템추가 SAMPLE_ITEM_004</code>를 입력하고, 인벤토리의 아이템을 더블클릭해 착용한 뒤 슬라임을 클릭해 보세요. <code>@인벤청소</code>는 가방을 비웁니다.</p>
+</div>
+
+<script>
+"use strict";
+const params = new URLSearchParams(location.search);
+// 기본 빌드에는 검출 확인용 결함 4개가 일부러 들어 있습니다. ?build=fixed 는 수정한 빌드입니다.
+const FIXED = params.get("build") === "fixed";
+if (params.has("embed")) document.body.classList.add("embedded");
+document.getElementById("buildName").textContent = FIXED ? "수정 빌드" : "점검 빌드";
+
+// 게임이 가진 아이템 표. 기준 데이터(data/items.json)와는 따로 관리되는 값입니다.
+const ITEMS = {
+  SAMPLE_ITEM_001: { name: "수련용 단검", type: "단검", attack: 6, color: "#c9d2dc" },
+  SAMPLE_ITEM_002: { name: "청동 장검", type: "장검", attack: 12, color: "#d99a55" },
+  SAMPLE_ITEM_003: { name: "참나무 활", type: "활", attack: 10, color: "#a9713d" },
+  SAMPLE_ITEM_004: { name: "불꽃 장검", type: "장검", attack: 14, fire: 5, color: "#ff7a3d" },
+  SAMPLE_ITEM_005: { name: "강철 도끼", type: "도끼", attack: FIXED ? 18 : 16, color: "#9fb0c4" }, // 결함 1: 수치 입력 오류
+  SAMPLE_ITEM_006: { name: "은빛 창", type: "창", attack: 15, color: "#e8eef5" },
+  SAMPLE_ITEM_007: { name: "바람 단검", type: "단검", attack: 9, bonus: 3, color: "#7fe0c0" },
+  SAMPLE_ITEM_008: { name: FIXED ? "수정 망치" : "수정 망지", type: "망치", attack: 13, color: "#b794ff" }, // 결함 4: 이름 오타
+};
+const BASE_ATTACK = 10, MONSTER_DEFENSE = 2, MONSTER_HP = 500, BAG_SIZE = 4;
+
+const $ = (id) => document.getElementById(id);
+const byTest = (id) => document.querySelector(`[data-testid="${id}"]`);
+const state = { bag: [], equipped: null, attack: BASE_ATTACK, hp: MONSTER_HP, selected: null, swing: null, pops: [] };
+
+/* ---------- 게임 규칙 ---------- */
+function equip(id) {
+  const it = ITEMS[id];
+  if (state.equipped) unequip();
+  state.equipped = id;
+  state.attack += it.attack + (it.bonus || 0);
+}
+function unequip() {
+  const it = ITEMS[state.equipped];
+  state.attack -= it.attack + (FIXED ? it.bonus || 0 : 0); // 결함 2: 해제할 때 추가 공격력을 빼지 않음
+  state.equipped = null;
+}
+function damage() {
+  const it = ITEMS[state.equipped];
+  const fire = FIXED && it ? it.fire || 0 : 0; // 결함 3: 화염 피해 옵션이 전투에 반영되지 않음
+  return Math.max(1, state.attack - MONSTER_DEFENSE + fire);
+}
+function attackMonster() {
+  if (state.swing) return;
+  state.swing = { start: performance.now(), hit: false };
+}
+function command(text) {
+  const [cmd, arg] = text.trim().split(/\s+/);
+  if (cmd === "@아이템추가" && ITEMS[arg]) {
+    if (state.bag.length < BAG_SIZE) { state.bag.push(arg); state.selected = arg; log(`${ITEMS[arg].name} 획득`); }
+    else log("가방이 가득 찼습니다");
+  } else if (cmd === "@인벤청소") {
+    if (state.equipped) unequip();
+    state.bag = []; state.selected = null; log("가방을 비웠습니다");
+  } else log("알 수 없는 명령입니다");
+  render();
+}
+function log(text) {
+  const li = document.createElement("li");
+  li.textContent = text;
+  byTest("combat-log").append(li);
+  while (byTest("combat-log").children.length > 4) byTest("combat-log").firstChild.remove();
+}
+
+/* ---------- 화면 ---------- */
+function render() {
+  byTest("attack").textContent = state.attack;
+  byTest("weapon").textContent = state.equipped ? ITEMS[state.equipped].name : "없음";
+  byTest("bag-count").textContent = state.bag.length;
+  byTest("monster-hp").textContent = state.hp;
+  $("hpBar").style.width = (state.hp / MONSTER_HP) * 100 + "%";
+  $("slots").replaceChildren(...Array.from({ length: BAG_SIZE }, (_, i) => {
+    const id = state.bag[i], b = document.createElement("button");
+    b.type = "button";
+    b.className = "slot" + (id && id === state.equipped ? " equipped" : "");
+    b.dataset.testid = "slot-" + i;
+    b.setAttribute("aria-label", id ? ITEMS[id].name : "빈 칸");
+    if (id) {
+      const c = document.createElement("canvas");
+      c.width = c.height = 26;
+      drawWeapon(c.getContext("2d"), ITEMS[id], 5, 22, 0);
+      b.append(c);
+      b.dataset.item = id;
+    }
+    return b;
+  }));
+  const it = ITEMS[state.selected], tip = $("tip");
+  tip.replaceChildren();
+  if (!it) return;
+  const line = (tag, cls, testid, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (testid) el.dataset.testid = testid;
+    el.textContent = text; tip.append(el);
+  };
+  line("strong", "", "item-name", it.name);
+  line("p", "", "item-type", it.type);
+  line("p", "", "item-attack", "공격력 " + it.attack);
+  if (it.fire) line("p", "opt", "item-option", "화염 피해 +" + it.fire);
+  if (it.bonus) line("p", "opt", "item-option", "추가 공격력 +" + it.bonus);
+  line("p", "worn", "", state.equipped === state.selected ? "착용 중" : "더블클릭해서 착용");
+}
+$("slots").addEventListener("click", (e) => {
+  const id = e.target.closest(".slot")?.dataset.item;
+  if (!id) return;
+  // 첫 클릭에 다시 그리면 더블클릭이 끊기므로 클릭 횟수로 구분합니다.
+  if (e.detail === 2) { state.equipped === id ? unequip() : equip(id); render(); }
+  else if (state.selected !== id) { state.selected = id; render(); }
+});
+byTest("monster").addEventListener("click", attackMonster);
+byTest("open-inventory").addEventListener("click", () => { byTest("inventory").hidden = !byTest("inventory").hidden; });
+$("chat").addEventListener("submit", (e) => { e.preventDefault(); command($("cmd").value); $("cmd").value = ""; });
+
+/* ---------- 픽셀 그림 ---------- */
+const HERO = [
+  "....hhhhhh....", "...hhhhhhhh...", "..hhhhhhhhhh..", "..hhhssssshh..", "..hhsskssks...", "..hhsssssss...", "...hsssssss...", "....sssss.....",
+  "...ccccccc....", "..ccccccccc...", ".cccccbccccs..", ".cscccbcccss..", ".sscccbccc....", "...bbbbbbb....", "...ccccccc....", "...ppppppp....",
+  "...ppp.ppp....", "...ppp.ppp....", "...ooo.ooo....", "...oooo.oooo..",
+];
+const HERO_COLORS = { h: "#5a3826", s: "#f3c59b", k: "#23202a", c: "#2f6fa8", b: "#e6d5a3", p: "#3a4257", o: "#2a2430" };
+const SLIME = [
+  ".......gggggg.......", ".....gglllllggg.....", "...gglllgggggggg....", "..gglllgggggggggg...", "..gllggggggggggggg..", ".ggggggkgggggkggggg.",
+  ".ggggggkgggggkggggg.", "gggggggkgggggkgggggg", "ggggggggggkgggggggdg", "gggggggggkkkggggggdg", "ggggggggggggggggggdg", ".gggggggggggggggddg.", "..ddddddddddddddd...",
+];
+const SLIME_COLORS = { g: "#57b894", l: "#b6f0d6", d: "#3b8a70", k: "#17302a" };
+function sprite(g, rows, colors, x, y, s, flash) {
+  rows.forEach((row, j) => [...row].forEach((c, i) => {
+    if (c === ".") return;
+    g.fillStyle = flash ? "#ffffff" : colors[c];
+    g.fillRect(Math.round(x + i * s), Math.round(y + j * s), s, s);
+  }));
+}
+// (x, y)는 손잡이 위치. lean 0 = 대각선 위, 1 = 앞으로 내지름
+function drawWeapon(g, it, x, y, lean) {
+  const dot = (px, py, c, s = 2) => { g.fillStyle = c; g.fillRect(Math.round(x + px), Math.round(y + py), s, s); };
+  const len = { 단검: 6, 장검: 9, 도끼: 8, 창: 10, 망치: 8, 활: 8 }[it.type];
+  const dx = lean ? 2 : 1.6, dy = lean ? -0.3 : -1.8, wood = "#7a5233";
+  if (it.type === "활") {
+    for (let a = -1.2; a <= 1.2; a += 0.12) dot(3 + Math.cos(a) * 7, -8 + Math.sin(a) * 9, it.color);
+    for (let k = -8; k <= 8; k++) dot(5.5, -8 + k, "#f4efe0", 1);
+    return;
+  }
+  const blade = it.type === "단검" || it.type === "장검";
+  for (let i = 0; i <= len; i++) dot(i * dx, i * dy, blade && i > 1 ? it.color : wood);
+  const ex = len * dx, ey = len * dy;
+  if (blade) { dot(dx + 1.5, dy + 1.5, "#e6d5a3"); dot(dx - 1.5, dy - 1.5, "#e6d5a3"); }
+  if (it.type === "도끼") for (let i = 0; i < 4; i++) { dot(ex - 6 + i * 2, ey - 1, it.color, 3); dot(ex - 4 + i * 2, ey + 3, it.color, 3); }
+  if (it.type === "창") { dot(ex, ey, it.color, 4); dot(ex + dx, ey + dy, it.color, 2); }
+  if (it.type === "망치") { dot(ex - 6, ey - 4, it.color, 7); dot(ex, ey - 4, it.color, 7); dot(ex - 5, ey - 3, "#ffffff", 2); }
+}
+const scene = $("scene").getContext("2d");
+const backdrop = document.createElement("canvas");
+backdrop.width = 200; backdrop.height = 180;
+(function paintBackdrop(g) {
+  const fill = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+  fill("#9fd0dd", 0, 0, 200, 180); fill("#c5e4e2", 0, 52, 200, 30);
+  [[14, 60, 26, 5], [96, 46, 34, 5], [104, 42, 18, 5], [20, 56, 12, 5]].forEach(([x, y, w, h]) => fill("#eef8f4", x, y, w, h));
+  for (let x = 0; x < 200; x++) {
+    fill("#7fb7a4", x, Math.round(74 + Math.sin(x / 17) * 7 + Math.sin(x / 7) * 2), 1, 60);
+    fill("#5b977f", x, Math.round(86 + Math.sin(x / 23 + 2) * 5), 1, 60);
+  }
+  for (let x = -4; x < 204; x += 11) { const h = 10 + ((x * 7) % 5 + 5) % 5; fill("#3f7a63", x, 101 - h, 9, h); fill("#356a56", x + 2, 97 - h, 5, 5); }
+  fill("#86b866", 0, 99, 200, 81); fill("#96c673", 0, 99, 200, 3);
+  let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 90; i++) { const x = rnd() * 200 | 0, y = 104 + rnd() * 74 | 0; fill(i % 3 ? "#74a758" : "#a5d17f", x, y, 3, 1); fill("#74a758", x + 1, y - 1, 1, 1); }
+  for (let i = 0; i < 12; i++) fill(i % 2 ? "#fff3c4" : "#f2a7a0", rnd() * 200 | 0, 108 + rnd() * 66 | 0, 2, 2);
+})(backdrop.getContext("2d"));
+
+function frame(now) {
+  const s = state.swing;
+  let lunge = 0, flash = false, squash = 0;
+  if (s) {
+    const t = (now - s.start) / 420;
+    lunge = Math.sin(Math.min(1, t) * Math.PI);
+    if (t >= 0.5 && !s.hit) {
+      s.hit = true;
+      const d = damage();
+      state.hp = Math.max(0, state.hp - d);
+      log(`슬라임에게 ${d} 피해`);
+      const el = document.createElement("div");
+      el.className = "pop"; el.textContent = d;
+      document.querySelector(".game").append(el);
+      state.pops.push({ el, start: now });
+      render();
+    }
+    if (t > 0.5 && t < 0.72) { flash = true; squash = 2; }
+    if (t >= 1) state.swing = null;
+  }
+  state.pops = state.pops.filter((p) => {
+    const t = (now - p.start) / 800;
+    if (t >= 1) { p.el.remove(); return false; }
+    p.el.style.top = 372 - 60 * (1 - (1 - t) ** 3) + "px";
+    p.el.style.opacity = t > 0.7 ? (1 - t) / 0.3 : 1;
+    return true;
+  });
+  const g = scene;
+  g.drawImage(backdrop, 0, 0);
+  g.fillStyle = "rgba(20,40,30,.28)";
+  g.fillRect(52 + lunge * 26, 139, 26, 4); g.fillRect(124, 139, 42, 4);
+  const bob = Math.sin(now / 330) > 0 ? 1 : 0;
+  const hx = 50 + lunge * 30, hy = 100 - (s ? 0 : bob);
+  sprite(g, HERO, HERO_COLORS, hx, hy, 2, false);
+  if (state.equipped) drawWeapon(g, ITEMS[state.equipped], hx + 23, hy + 24, lunge > 0.45 ? 1 : 0);
+  const sb = Math.sin(now / 260) > 0 ? 1 : 0;
+  sprite(g, SLIME, SLIME_COLORS, 125 + (flash ? 3 : 0), 114 + sb + squash, 2, flash);
+  requestAnimationFrame(frame);
+}
+render();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
