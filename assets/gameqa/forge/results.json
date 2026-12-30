@@ -1,0 +1,171 @@
+{
+ "checks": [
+  {
+   "name": "금 간 망치",
+   "where": "유물 설명",
+   "text": "균열 1개당 공격 +1",
+   "expected": 10,
+   "actual": 5,
+   "unit": "균열 10개일 때 공격",
+   "ok": false
+  },
+  {
+   "name": "폭주 K5",
+   "where": "진화 설명",
+   "text": "균열 1개당 공격 +1 추가",
+   "expected": 10,
+   "actual": 5,
+   "unit": "균열 10개일 때 공격",
+   "ok": false
+  },
+  {
+   "name": "폭주 코어",
+   "where": "유물 설명",
+   "text": "전투 시작 때 균열 압력 +(균열 × 3)",
+   "expected": 30,
+   "actual": 30,
+   "unit": "균열 10개일 때 압력",
+   "ok": true
+  },
+  {
+   "name": "균열 폭발",
+   "where": "용어 설명",
+   "text": "폭발마다 내 체력 -3",
+   "expected": 3,
+   "actual": 8,
+   "unit": "한 번 터뜨릴 때 잃는 체력",
+   "ok": false
+  }
+ ],
+ "base": [
+  {
+   "build": "success",
+   "runs": 10000,
+   "stuck": 0,
+   "win": 47.6,
+   "boss": [
+    99.2,
+    92.4,
+    83,
+    67.5,
+    47.6
+   ],
+   "bestHit": 526,
+   "turns": 1.74,
+   "idle": 32.9,
+   "fail5": 0.3
+  },
+  {
+   "build": "crack",
+   "runs": 10000,
+   "stuck": 0,
+   "win": 57.1,
+   "boss": [
+    98.7,
+    84.7,
+    69.1,
+    65.3,
+    57.1
+   ],
+   "bestHit": 999,
+   "turns": 2.68,
+   "idle": 26,
+   "fail5": 4.4
+  },
+  {
+   "build": "any",
+   "runs": 10000,
+   "stuck": 0,
+   "win": 21.8,
+   "boss": [
+    99.2,
+    85.5,
+    57.5,
+    39,
+    21.8
+   ],
+   "bestHit": 325,
+   "turns": 2.47,
+   "idle": 25.7,
+   "fail5": 1.4
+  }
+ ],
+ "valueFix": {
+  "note": "설명 글에 맞춰 값을 1로 올렸을 때",
+  "checks": [
+   {
+    "name": "금 간 망치",
+    "where": "유물 설명",
+    "text": "균열 1개당 공격 +1",
+    "expected": 10,
+    "actual": 10,
+    "unit": "균열 10개일 때 공격",
+    "ok": true
+   },
+   {
+    "name": "폭주 K5",
+    "where": "진화 설명",
+    "text": "균열 1개당 공격 +1 추가",
+    "expected": 10,
+    "actual": 10,
+    "unit": "균열 10개일 때 공격",
+    "ok": true
+   },
+   {
+    "name": "폭주 코어",
+    "where": "유물 설명",
+    "text": "전투 시작 때 균열 압력 +(균열 × 3)",
+    "expected": 30,
+    "actual": 30,
+    "unit": "균열 10개일 때 압력",
+    "ok": true
+   },
+   {
+    "name": "균열 폭발",
+    "where": "용어 설명",
+    "text": "폭발마다 내 체력 -3",
+    "expected": 3,
+    "actual": 8,
+    "unit": "한 번 터뜨릴 때 잃는 체력",
+    "ok": false
+   }
+  ],
+  "runs": [
+   {
+    "build": "success",
+    "runs": 10000,
+    "stuck": 0,
+    "win": 47.6,
+    "boss": [
+     99.2,
+     92.4,
+     83,
+     67.5,
+     47.6
+    ],
+    "bestHit": 526,
+    "turns": 1.74,
+    "idle": 32.9,
+    "fail5": 0.3
+   },
+   {
+    "build": "crack",
+    "runs": 10000,
+    "stuck": 0,
+    "win": 75.4,
+    "boss": [
+     99.7,
+     93,
+     85,
+     82.6,
+     75.4
+    ],
+    "bestHit": 1198,
+    "turns": 2.28,
+    "idle": 27.3,
+    "fail5": 5.5
+   }
+  ]
+ },
+ "repeatable": true
+}
