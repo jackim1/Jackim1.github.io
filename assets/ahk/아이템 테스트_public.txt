@@ -1,4 +1,4 @@
-#Requires AutoHotkey v1.1.33+
+﻿#Requires AutoHotkey v1.1.33+
 #NoEnv
 #SingleInstance Force
 #UseHook
