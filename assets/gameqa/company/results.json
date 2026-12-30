@@ -1,0 +1,283 @@
+{
+ "runsPerStyle": 200,
+ "seeds": [
+  1001,
+  1200
+ ],
+ "variants": {
+  "before": {
+   "label": "지금 값",
+   "hit": 1.3,
+   "pre": [
+    2,
+    1.5,
+    1.2
+   ]
+  },
+  "hitOnly": {
+   "label": "대박 배수만 낮춤",
+   "hit": 1.05,
+   "pre": [
+    2,
+    1.5,
+    1.2
+   ]
+  },
+  "preOnly": {
+   "label": "투자 배수만 낮춤",
+   "hit": 1.3,
+   "pre": [
+    1.5,
+    1.3,
+    1.15
+   ]
+  },
+  "after": {
+   "label": "둘 다 낮춤",
+   "hit": 1.05,
+   "pre": [
+    1.5,
+    1.3,
+    1.15
+   ]
+  }
+ },
+ "rows": [
+  {
+   "v": "before",
+   "style": "hit",
+   "label": "대박 노리기 + 크런치",
+   "runs": 200,
+   "ends": {
+    "unicorn": 200
+   },
+   "unicornYear": 3.1,
+   "unicornP10": 3,
+   "unicornP90": 3.5,
+   "equity": 86,
+   "bankruptYear": null,
+   "hitRate": 100,
+   "broken": 0
+  },
+  {
+   "v": "before",
+   "style": "safe",
+   "label": "안정 수익만",
+   "runs": 200,
+   "ends": {
+    "unicorn": 178,
+    "timeout": 22
+   },
+   "unicornYear": 7.4,
+   "unicornP10": 7,
+   "unicornP90": 8.4,
+   "equity": 52,
+   "bankruptYear": null,
+   "hitRate": 0,
+   "broken": 0
+  },
+  {
+   "v": "before",
+   "style": "greedy",
+   "label": "좌석 나는 대로 채우기",
+   "runs": 200,
+   "ends": {
+    "bankrupt": 197,
+    "unicorn": 3
+   },
+   "unicornYear": 3.9,
+   "unicornP10": 3.3,
+   "unicornP90": 4,
+   "equity": 83,
+   "bankruptYear": 0.5,
+   "hitRate": 96,
+   "broken": 0
+  },
+  {
+   "v": "before",
+   "style": "long",
+   "label": "첫 게임을 길게",
+   "runs": 200,
+   "ends": {
+    "bankrupt": 200
+   },
+   "unicornYear": null,
+   "unicornP10": null,
+   "unicornP90": null,
+   "equity": null,
+   "bankruptYear": 0.7,
+   "hitRate": null,
+   "broken": 0
+  },
+  {
+   "v": "before",
+   "style": "random",
+   "label": "아무 조합이나",
+   "runs": 200,
+   "ends": {
+    "bankrupt": 147,
+    "unicorn": 51,
+    "timeout": 2
+   },
+   "unicornYear": 6,
+   "unicornP10": 5,
+   "unicornP90": 7.8,
+   "equity": 62,
+   "bankruptYear": 0.7,
+   "hitRate": 52,
+   "broken": 0
+  },
+  {
+   "v": "hitOnly",
+   "style": "hit",
+   "label": "대박 노리기 + 크런치",
+   "runs": 200,
+   "ends": {
+    "unicorn": 200
+   },
+   "unicornYear": 5,
+   "unicornP10": 5,
+   "unicornP90": 5.2,
+   "equity": 79,
+   "bankruptYear": null,
+   "hitRate": 100,
+   "broken": 0
+  },
+  {
+   "v": "hitOnly",
+   "style": "safe",
+   "label": "안정 수익만",
+   "runs": 200,
+   "ends": {
+    "unicorn": 178,
+    "timeout": 22
+   },
+   "unicornYear": 7.4,
+   "unicornP10": 7,
+   "unicornP90": 8.4,
+   "equity": 52,
+   "bankruptYear": null,
+   "hitRate": 0,
+   "broken": 0
+  },
+  {
+   "v": "preOnly",
+   "style": "hit",
+   "label": "대박 노리기 + 크런치",
+   "runs": 200,
+   "ends": {
+    "unicorn": 200
+   },
+   "unicornYear": 3.8,
+   "unicornP10": 3.5,
+   "unicornP90": 4,
+   "equity": 86,
+   "bankruptYear": null,
+   "hitRate": 100,
+   "broken": 0
+  },
+  {
+   "v": "preOnly",
+   "style": "safe",
+   "label": "안정 수익만",
+   "runs": 200,
+   "ends": {
+    "timeout": 60,
+    "unicorn": 140
+   },
+   "unicornYear": 9.3,
+   "unicornP10": 8.3,
+   "unicornP90": 9.9,
+   "equity": 53,
+   "bankruptYear": null,
+   "hitRate": 0,
+   "broken": 0
+  },
+  {
+   "v": "after",
+   "style": "hit",
+   "label": "대박 노리기 + 크런치",
+   "runs": 200,
+   "ends": {
+    "unicorn": 200
+   },
+   "unicornYear": 6,
+   "unicornP10": 6,
+   "unicornP90": 6.6,
+   "equity": 74,
+   "bankruptYear": null,
+   "hitRate": 100,
+   "broken": 0
+  },
+  {
+   "v": "after",
+   "style": "safe",
+   "label": "안정 수익만",
+   "runs": 200,
+   "ends": {
+    "timeout": 60,
+    "unicorn": 140
+   },
+   "unicornYear": 9.3,
+   "unicornP10": 8.3,
+   "unicornP90": 9.9,
+   "equity": 53,
+   "bankruptYear": null,
+   "hitRate": 0,
+   "broken": 0
+  },
+  {
+   "v": "after",
+   "style": "greedy",
+   "label": "좌석 나는 대로 채우기",
+   "runs": 200,
+   "ends": {
+    "bankrupt": 197,
+    "unicorn": 3
+   },
+   "unicornYear": 6.8,
+   "unicornP10": 6.1,
+   "unicornP90": 6.8,
+   "equity": 70,
+   "bankruptYear": 0.5,
+   "hitRate": 100,
+   "broken": 0
+  },
+  {
+   "v": "after",
+   "style": "long",
+   "label": "첫 게임을 길게",
+   "runs": 200,
+   "ends": {
+    "bankrupt": 200
+   },
+   "unicornYear": null,
+   "unicornP10": null,
+   "unicornP90": null,
+   "equity": null,
+   "bankruptYear": 0.7,
+   "hitRate": null,
+   "broken": 0
+  },
+  {
+   "v": "after",
+   "style": "random",
+   "label": "아무 조합이나",
+   "runs": 200,
+   "ends": {
+    "bankrupt": 147,
+    "timeout": 33,
+    "unicorn": 20
+   },
+   "unicornYear": 9,
+   "unicornP10": 8,
+   "unicornP90": 10,
+   "equity": 54,
+   "bankruptYear": 0.7,
+   "hitRate": 55,
+   "broken": 0
+  }
+ ],
+ "repeatable": true,
+ "totalRuns": 2800
+}
