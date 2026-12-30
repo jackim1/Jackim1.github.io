@@ -6,7 +6,8 @@ window.GAME_DATA = [
     "duration": "13년",
     "progress": "122371 딜러랭킹 852위 (전체 119205)",
     "recent": true,
-    "genre": "MORPG"
+    "genre": "MORPG",
+    "group": "MMORPG·MORPG"
   },
   {
     "platform": "pc",
@@ -15,16 +16,18 @@ window.GAME_DATA = [
     "duration": "2 년",
     "progress": "시즌 3 플레이",
     "recent": false,
-    "genre": "MORPG"
+    "genre": "MORPG",
+    "group": "MMORPG·MORPG"
   },
   {
     "platform": "pc",
     "source": "PC",
     "title": "로스트아크",
     "duration": "2 년",
-    "progress": "장비레벨 1817",
-    "recent": false,
-    "genre": "MMORPG"
+    "progress": "아이템 레벨 1731, 전투력 2670 (신규 클래스 트레이서·퀘이사 육성 중, 그림자 레이드 세르카 하드·벨가르딘 노말 클리어)",
+    "recent": true,
+    "genre": "MMORPG",
+    "group": "MMORPG·MORPG"
   },
   {
     "platform": "pc",
@@ -33,7 +36,8 @@ window.GAME_DATA = [
     "duration": "7년",
     "progress": "436(4차 전직)",
     "recent": false,
-    "genre": "MMORPG"
+    "genre": "MMORPG",
+    "group": "MMORPG·MORPG"
   },
   {
     "platform": "pc",
@@ -42,7 +46,8 @@ window.GAME_DATA = [
     "duration": "1년",
     "progress": "1차 전직",
     "recent": false,
-    "genre": "MMORPG"
+    "genre": "MMORPG",
+    "group": "MMORPG·MORPG"
   },
   {
     "platform": "pc",
@@ -51,25 +56,28 @@ window.GAME_DATA = [
     "duration": "2년",
     "progress": "마스터",
     "recent": false,
-    "genre": "팀 기반 FPS"
+    "genre": "팀 기반 FPS",
+    "group": "FPS"
   },
   {
     "platform": "pc",
     "source": "PC",
     "title": "LOL",
     "duration": "10 년",
-    "progress": "플레티넘",
+    "progress": "플래티넘",
     "recent": true,
-    "genre": "MOBA"
+    "genre": "MOBA",
+    "group": "MOBA·전략"
   },
   {
     "platform": "pc",
     "source": "PC",
     "title": "롤토체스",
     "duration": "시즌 2 ~ 시즌 17",
-    "progress": "플레티넘",
+    "progress": "플래티넘",
     "recent": true,
-    "genre": "오토 배틀러"
+    "genre": "오토 배틀러",
+    "group": "MOBA·전략"
   },
   {
     "platform": "pc",
@@ -78,7 +86,8 @@ window.GAME_DATA = [
     "duration": "시즌 10 (1년)",
     "progress": "악몽 반달 (고대 전설 풀세팅)",
     "recent": false,
-    "genre": "핵앤슬래시 액션 RPG"
+    "genre": "핵앤슬래시 액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "pc",
@@ -87,7 +96,8 @@ window.GAME_DATA = [
     "duration": "5년",
     "progress": "3급",
     "recent": false,
-    "genre": "디지털 카드 게임"
+    "genre": "디지털 카드 게임",
+    "group": "덱빌딩·카드"
   },
   {
     "platform": "pc",
@@ -96,7 +106,8 @@ window.GAME_DATA = [
     "duration": "3년",
     "progress": "401 레벨",
     "recent": false,
-    "genre": "MOBA"
+    "genre": "MOBA",
+    "group": "MOBA·전략"
   },
   {
     "platform": "pc",
@@ -105,7 +116,8 @@ window.GAME_DATA = [
     "duration": "1년",
     "progress": "-",
     "recent": false,
-    "genre": "MMORPG"
+    "genre": "MMORPG",
+    "group": "MMORPG·MORPG"
   },
   {
     "platform": "pc",
@@ -114,7 +126,8 @@ window.GAME_DATA = [
     "duration": "1년",
     "progress": "-",
     "recent": false,
-    "genre": "스포츠"
+    "genre": "스포츠",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "pc",
@@ -123,7 +136,8 @@ window.GAME_DATA = [
     "duration": "5년",
     "progress": "대령",
     "recent": false,
-    "genre": "FPS"
+    "genre": "FPS",
+    "group": "FPS"
   },
   {
     "platform": "pc",
@@ -132,7 +146,8 @@ window.GAME_DATA = [
     "duration": "1년",
     "progress": "-",
     "recent": false,
-    "genre": "MMORPG"
+    "genre": "MMORPG",
+    "group": "MMORPG·MORPG"
   },
   {
     "platform": "pc",
@@ -141,7 +156,8 @@ window.GAME_DATA = [
     "duration": "1년",
     "progress": "60급",
     "recent": false,
-    "genre": "MOBA"
+    "genre": "MOBA",
+    "group": "MOBA·전략"
   },
   {
     "platform": "pc",
@@ -150,16 +166,8 @@ window.GAME_DATA = [
     "duration": "1년",
     "progress": "무지개 장갑",
     "recent": false,
-    "genre": "레이싱"
-  },
-  {
-    "platform": "pc",
-    "source": "PC",
-    "title": "붉은 보석",
-    "duration": "3년",
-    "progress": "1271",
-    "recent": false,
-    "genre": "MMORPG"
+    "genre": "레이싱",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "pc",
@@ -168,7 +176,8 @@ window.GAME_DATA = [
     "duration": "3년",
     "progress": "소령 3",
     "recent": false,
-    "genre": "FPS"
+    "genre": "FPS",
+    "group": "FPS"
   },
   {
     "platform": "pc",
@@ -177,7 +186,8 @@ window.GAME_DATA = [
     "duration": "3년",
     "progress": "신성 제국",
     "recent": false,
-    "genre": "MMORPG"
+    "genre": "MMORPG",
+    "group": "MMORPG·MORPG"
   },
   {
     "platform": "pc",
@@ -186,7 +196,8 @@ window.GAME_DATA = [
     "duration": "1년",
     "progress": "-",
     "recent": false,
-    "genre": "MMORPG"
+    "genre": "MMORPG",
+    "group": "MMORPG·MORPG"
   },
   {
     "platform": "pc",
@@ -195,7 +206,18 @@ window.GAME_DATA = [
     "duration": "21 시간",
     "progress": "패키지 클리어",
     "recent": false,
-    "genre": "덱빌딩 로그라이크"
+    "genre": "덱빌딩 로그라이크",
+    "group": "덱빌딩·카드"
+  },
+  {
+    "platform": "pc",
+    "source": "PC (STEAM)",
+    "title": "슬레이 더 스파이어 2",
+    "duration": "120 시간",
+    "progress": "승천 10단계 클리어 (최고 단계)",
+    "recent": true,
+    "genre": "덱빌딩 로그라이크",
+    "group": "덱빌딩·카드"
   },
   {
     "platform": "pc",
@@ -204,7 +226,8 @@ window.GAME_DATA = [
     "duration": "50시간",
     "progress": "패키지 클리어",
     "recent": true,
-    "genre": "인벤토리 관리 로그라이크"
+    "genre": "인벤토리 관리 로그라이크",
+    "group": "로그라이크"
   },
   {
     "platform": "pc",
@@ -213,7 +236,8 @@ window.GAME_DATA = [
     "duration": "367 시간",
     "progress": "패키지 클리어 (모든 수집요소 해금)",
     "recent": true,
-    "genre": "탄막 슈팅 로그라이크"
+    "genre": "탄막 슈팅 로그라이크",
+    "group": "로그라이크"
   },
   {
     "platform": "pc",
@@ -222,7 +246,8 @@ window.GAME_DATA = [
     "duration": "213 시간",
     "progress": "모든 콘텐츠 수집, 습격 미션 클리어",
     "recent": true,
-    "genre": "오픈 월드 액션 어드벤처"
+    "genre": "오픈 월드 액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "pc",
@@ -231,7 +256,8 @@ window.GAME_DATA = [
     "duration": "23시간",
     "progress": "모든 캐릭터 수집",
     "recent": false,
-    "genre": "로그라이트 액션"
+    "genre": "로그라이트 액션",
+    "group": "로그라이크"
   },
   {
     "platform": "pc",
@@ -240,7 +266,8 @@ window.GAME_DATA = [
     "duration": "90 시간",
     "progress": "모든 챕터 클리어 완료 (카드 수집 o)",
     "recent": false,
-    "genre": "협동 FPS"
+    "genre": "협동 FPS",
+    "group": "FPS"
   },
   {
     "platform": "pc",
@@ -249,7 +276,8 @@ window.GAME_DATA = [
     "duration": "20 시간",
     "progress": "최고 난이도 챕터 클리어",
     "recent": false,
-    "genre": "협동 FPS"
+    "genre": "협동 FPS",
+    "group": "FPS"
   },
   {
     "platform": "pc",
@@ -258,7 +286,8 @@ window.GAME_DATA = [
     "duration": "200 시간",
     "progress": "최고 난이도 챕터 클리어",
     "recent": false,
-    "genre": "협동 FPS"
+    "genre": "협동 FPS",
+    "group": "FPS"
   },
   {
     "platform": "pc",
@@ -267,7 +296,8 @@ window.GAME_DATA = [
     "duration": "20 시간",
     "progress": "히든 엔딩 루트 클리어",
     "recent": false,
-    "genre": "비주얼 노벨"
+    "genre": "비주얼 노벨",
+    "group": "스토리·연애"
   },
   {
     "platform": "pc",
@@ -276,7 +306,8 @@ window.GAME_DATA = [
     "duration": "20 시간",
     "progress": "1회차 클리어",
     "recent": false,
-    "genre": "소울라이크 액션 RPG"
+    "genre": "소울라이크 액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "pc",
@@ -285,7 +316,8 @@ window.GAME_DATA = [
     "duration": "24 시간",
     "progress": "보통 난이도 클리어",
     "recent": false,
-    "genre": "턴제 전략 시뮬레이션"
+    "genre": "턴제 전략 시뮬레이션",
+    "group": "MOBA·전략"
   },
   {
     "platform": "pc",
@@ -294,7 +326,8 @@ window.GAME_DATA = [
     "duration": "100 시간",
     "progress": "황제 난이도 클리어",
     "recent": false,
-    "genre": "턴제 전략 시뮬레이션"
+    "genre": "턴제 전략 시뮬레이션",
+    "group": "MOBA·전략"
   },
   {
     "platform": "pc",
@@ -303,7 +336,8 @@ window.GAME_DATA = [
     "duration": "78 시간",
     "progress": "다회차 클리어",
     "recent": false,
-    "genre": "액션 로그라이크"
+    "genre": "액션 로그라이크",
+    "group": "로그라이크"
   },
   {
     "platform": "pc",
@@ -312,16 +346,18 @@ window.GAME_DATA = [
     "duration": "3 시간",
     "progress": "1회차 클리어",
     "recent": false,
-    "genre": "퍼즐 어드벤처"
+    "genre": "퍼즐 어드벤처",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "pc",
     "source": "PC (STEAM)",
     "title": "몬스터 헌터 월드 : 아이스 본",
     "duration": "100 시간",
-    "progress": "블랙 트래곤 솔플레잉 (태도)",
+    "progress": "블랙 드래곤 솔로 플레이 (태도)",
     "recent": false,
-    "genre": "헌팅 액션 RPG"
+    "genre": "헌팅 액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "pc",
@@ -330,7 +366,8 @@ window.GAME_DATA = [
     "duration": "26 시간",
     "progress": "다회차 클리어",
     "recent": false,
-    "genre": "액션 로그라이크"
+    "genre": "액션 로그라이크",
+    "group": "로그라이크"
   },
   {
     "platform": "pc",
@@ -339,7 +376,8 @@ window.GAME_DATA = [
     "duration": "51 시간",
     "progress": "모든 캐릭터 DLC 클리어",
     "recent": false,
-    "genre": "생존 시뮬레이션"
+    "genre": "생존 시뮬레이션",
+    "group": "경영·생존"
   },
   {
     "platform": "pc",
@@ -348,7 +386,8 @@ window.GAME_DATA = [
     "duration": "40 시간",
     "progress": "-",
     "recent": false,
-    "genre": "생존 샌드박스"
+    "genre": "생존 샌드박스",
+    "group": "경영·생존"
   },
   {
     "platform": "pc",
@@ -357,7 +396,8 @@ window.GAME_DATA = [
     "duration": "178 시간",
     "progress": "-",
     "recent": false,
-    "genre": "배틀로얄 FPS"
+    "genre": "배틀로얄 FPS",
+    "group": "FPS"
   },
   {
     "platform": "pc",
@@ -366,7 +406,8 @@ window.GAME_DATA = [
     "duration": "34 시간",
     "progress": "-",
     "recent": false,
-    "genre": "소셜 디덕션"
+    "genre": "소셜 디덕션",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "pc",
@@ -375,7 +416,8 @@ window.GAME_DATA = [
     "duration": "12 시간",
     "progress": "-",
     "recent": false,
-    "genre": "소셜 디덕션"
+    "genre": "소셜 디덕션",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "pc",
@@ -384,7 +426,8 @@ window.GAME_DATA = [
     "duration": "10 시간",
     "progress": "-",
     "recent": false,
-    "genre": "오픈 월드 액션 RPG"
+    "genre": "오픈 월드 액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "pc",
@@ -393,7 +436,8 @@ window.GAME_DATA = [
     "duration": "13 시간",
     "progress": "보통 난이도 클리어",
     "recent": false,
-    "genre": "도시 건설 생존 시뮬레이션"
+    "genre": "도시 건설 생존 시뮬레이션",
+    "group": "경영·생존"
   },
   {
     "platform": "pc",
@@ -402,7 +446,8 @@ window.GAME_DATA = [
     "duration": "22 시간",
     "progress": "-",
     "recent": false,
-    "genre": "배틀로얄 MOBA"
+    "genre": "배틀로얄 MOBA",
+    "group": "MOBA·전략"
   },
   {
     "platform": "pc",
@@ -411,7 +456,8 @@ window.GAME_DATA = [
     "duration": "49 시간",
     "progress": "다회차 클리어",
     "recent": false,
-    "genre": "액션 로그라이크"
+    "genre": "액션 로그라이크",
+    "group": "로그라이크"
   },
   {
     "platform": "pc",
@@ -420,7 +466,8 @@ window.GAME_DATA = [
     "duration": "5시간",
     "progress": "히든 엔딩 루트 클리어",
     "recent": false,
-    "genre": "비주얼 노벨"
+    "genre": "비주얼 노벨",
+    "group": "스토리·연애"
   },
   {
     "platform": "pc",
@@ -429,7 +476,8 @@ window.GAME_DATA = [
     "duration": "60 시간",
     "progress": "패키지 클리어 (모든 수집요소 해금)",
     "recent": false,
-    "genre": "액션 로그라이크"
+    "genre": "액션 로그라이크",
+    "group": "로그라이크"
   },
   {
     "platform": "pc",
@@ -438,7 +486,8 @@ window.GAME_DATA = [
     "duration": "217 시간",
     "progress": "-",
     "recent": false,
-    "genre": "팀 기반 FPS"
+    "genre": "팀 기반 FPS",
+    "group": "FPS"
   },
   {
     "platform": "pc",
@@ -447,16 +496,18 @@ window.GAME_DATA = [
     "duration": "18 시간",
     "progress": "모든 챕터 클리어 완료 (온라인 챕터 포함)",
     "recent": false,
-    "genre": "퍼즐 액션 어드벤처"
+    "genre": "퍼즐 액션 어드벤처",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "pc",
     "source": "PC (STEAM)",
-    "title": "팰 월드",
-    "duration": "83.9",
+    "title": "팰월드",
+    "duration": "145 시간",
     "progress": "모든 팰 수집 완료",
     "recent": false,
-    "genre": "오픈 월드 생존 크래프팅"
+    "genre": "오픈 월드 생존 크래프팅",
+    "group": "경영·생존"
   },
   {
     "platform": "pc",
@@ -465,7 +516,8 @@ window.GAME_DATA = [
     "duration": "55 시간",
     "progress": "패키지 클리어 (DLC, 정글 포함)",
     "recent": true,
-    "genre": "경영 시뮬레이션·어드벤처"
+    "genre": "경영 시뮬레이션·어드벤처",
+    "group": "경영·생존"
   },
   {
     "platform": "pc",
@@ -474,7 +526,8 @@ window.GAME_DATA = [
     "duration": "10 시간",
     "progress": "모든 루트 엔딩 클리어",
     "recent": false,
-    "genre": "플랫포머 액션 어드벤처"
+    "genre": "플랫포머 액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "pc",
@@ -483,7 +536,8 @@ window.GAME_DATA = [
     "duration": "35 시간",
     "progress": "모든 에피소드 클리어 (온라인 녹색단)",
     "recent": true,
-    "genre": "대전 격투"
+    "genre": "대전 격투",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "pc",
@@ -492,7 +546,8 @@ window.GAME_DATA = [
     "duration": "9시간",
     "progress": "모든 DLC 클리어",
     "recent": false,
-    "genre": "연애 시뮬레이션"
+    "genre": "연애 시뮬레이션",
+    "group": "스토리·연애"
   },
   {
     "platform": "pc",
@@ -501,7 +556,8 @@ window.GAME_DATA = [
     "duration": "17 시간",
     "progress": "클리어",
     "recent": false,
-    "genre": "퍼즐 플랫포머"
+    "genre": "퍼즐 플랫포머",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "pc",
@@ -510,7 +566,8 @@ window.GAME_DATA = [
     "duration": "10 시간",
     "progress": "-",
     "recent": false,
-    "genre": "협동 액션 어드벤처"
+    "genre": "협동 액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "pc",
@@ -519,7 +576,8 @@ window.GAME_DATA = [
     "duration": "10 시간",
     "progress": "-",
     "recent": false,
-    "genre": "생존 샌드박스"
+    "genre": "생존 샌드박스",
+    "group": "경영·생존"
   },
   {
     "platform": "pc",
@@ -528,7 +586,8 @@ window.GAME_DATA = [
     "duration": "90 시간",
     "progress": "-",
     "recent": false,
-    "genre": "소셜 디덕션 FPS"
+    "genre": "소셜 디덕션 FPS",
+    "group": "FPS"
   },
   {
     "platform": "pc",
@@ -537,7 +596,8 @@ window.GAME_DATA = [
     "duration": "17 시간",
     "progress": "-",
     "recent": false,
-    "genre": "디지털 카드 게임"
+    "genre": "디지털 카드 게임",
+    "group": "덱빌딩·카드"
   },
   {
     "platform": "pc",
@@ -546,7 +606,8 @@ window.GAME_DATA = [
     "duration": "10 시간",
     "progress": "클리어",
     "recent": false,
-    "genre": "연애 시뮬레이션"
+    "genre": "연애 시뮬레이션",
+    "group": "스토리·연애"
   },
   {
     "platform": "pc",
@@ -555,7 +616,8 @@ window.GAME_DATA = [
     "duration": "21 시간",
     "progress": "dlc 클리어",
     "recent": false,
-    "genre": "연애 시뮬레이션"
+    "genre": "연애 시뮬레이션",
+    "group": "스토리·연애"
   },
   {
     "platform": "pc",
@@ -564,7 +626,8 @@ window.GAME_DATA = [
     "duration": "17 시간",
     "progress": "클리어",
     "recent": false,
-    "genre": "협동 액션 어드벤처"
+    "genre": "협동 액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "pc",
@@ -573,7 +636,8 @@ window.GAME_DATA = [
     "duration": "66 시간",
     "progress": "최고 난이도 클리어 (모든 DLC 포함)",
     "recent": true,
-    "genre": "협동 액션 어드벤처"
+    "genre": "턴제 육성 RPG",
+    "group": "RPG"
   },
   {
     "platform": "switch",
@@ -582,7 +646,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "생활 시뮬레이션"
+    "genre": "생활 시뮬레이션",
+    "group": "경영·생존"
   },
   {
     "platform": "switch",
@@ -591,16 +656,18 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "오픈 월드 액션 어드벤처"
+    "genre": "오픈 월드 액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "switch",
     "source": "SWITCH",
-    "title": "커비: 벌의 커비 wli 디럭스",
+    "title": "별의 커비 Wii 디럭스",
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "플랫포머 액션"
+    "genre": "플랫포머 액션",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "switch",
@@ -609,16 +676,18 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "파티 게임"
+    "genre": "파티 게임",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "switch",
     "source": "SWITCH",
-    "title": "51 Worldwids Games",
+    "title": "51 Worldwide Games",
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "보드·테이블 게임 모음"
+    "genre": "보드·테이블 게임 모음",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "switch",
@@ -627,7 +696,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "레이싱"
+    "genre": "레이싱",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "switch",
@@ -636,7 +706,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "협동 액션 어드벤처"
+    "genre": "협동 액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "switch",
@@ -645,7 +716,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": true,
-    "genre": "슬로 라이프 샌드박스"
+    "genre": "슬로 라이프 샌드박스",
+    "group": "경영·생존"
   },
   {
     "platform": "ps",
@@ -654,7 +726,8 @@ window.GAME_DATA = [
     "duration": "400시간 이상",
     "progress": "모든 무기 회차 클리어",
     "recent": false,
-    "genre": "소울라이크 액션 RPG"
+    "genre": "소울라이크 액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "ps",
@@ -663,7 +736,8 @@ window.GAME_DATA = [
     "duration": "79 시간 이상",
     "progress": "다회차 클리어",
     "recent": false,
-    "genre": "소울라이크 액션 RPG"
+    "genre": "소울라이크 액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "ps",
@@ -672,7 +746,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "소울라이크 액션 RPG"
+    "genre": "소울라이크 액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "ps",
@@ -681,7 +756,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "액션 어드벤처"
+    "genre": "액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "ps",
@@ -690,7 +766,18 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "다회차 클리어",
     "recent": false,
-    "genre": "턴제 JRPG"
+    "genre": "턴제 JRPG",
+    "group": "RPG"
+  },
+  {
+    "platform": "ps",
+    "source": "PS",
+    "title": "GTA6",
+    "duration": "73 시간",
+    "progress": "클리어",
+    "recent": true,
+    "genre": "오픈 월드 액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "ps",
@@ -699,7 +786,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "오픈 월드 액션 어드벤처"
+    "genre": "오픈 월드 액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "ps",
@@ -708,7 +796,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "오픈 월드 액션 RPG"
+    "genre": "오픈 월드 액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "ps",
@@ -717,7 +806,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "소울라이크 액션 RPG"
+    "genre": "소울라이크 액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "ps",
@@ -726,7 +816,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "액션 RPG"
+    "genre": "액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "ps",
@@ -735,7 +826,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "오픈 월드 액션 어드벤처"
+    "genre": "오픈 월드 액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "ps",
@@ -744,7 +836,8 @@ window.GAME_DATA = [
     "duration": "220시간",
     "progress": "클리어",
     "recent": false,
-    "genre": "헌팅 액션 RPG"
+    "genre": "헌팅 액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "ps",
@@ -753,7 +846,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "턴제 JRPG"
+    "genre": "턴제 JRPG",
+    "group": "RPG"
   },
   {
     "platform": "ps",
@@ -762,7 +856,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "액션 어드벤처"
+    "genre": "액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "ps",
@@ -771,7 +866,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "액션 어드벤처"
+    "genre": "액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "ps",
@@ -780,7 +876,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "핵앤슬래시 액션"
+    "genre": "핵앤슬래시 액션",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "ps",
@@ -789,7 +886,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "인터랙티브 드라마"
+    "genre": "인터랙티브 드라마",
+    "group": "스토리·연애"
   },
   {
     "platform": "ps",
@@ -798,7 +896,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "턴제 육성 RPG"
+    "genre": "턴제 육성 RPG",
+    "group": "RPG"
   },
   {
     "platform": "ps",
@@ -807,7 +906,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "인터랙티브 드라마"
+    "genre": "인터랙티브 드라마",
+    "group": "스토리·연애"
   },
   {
     "platform": "ps",
@@ -816,7 +916,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "액션 어드벤처"
+    "genre": "액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "ps",
@@ -825,7 +926,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "액션 어드벤처"
+    "genre": "액션 어드벤처",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "ps",
@@ -834,7 +936,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "오픈 월드 RPG"
+    "genre": "오픈 월드 RPG",
+    "group": "RPG"
   },
   {
     "platform": "ps",
@@ -843,7 +946,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "스타일리시 액션"
+    "genre": "스타일리시 액션",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "ps",
@@ -852,7 +956,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "서바이벌 호러"
+    "genre": "서바이벌 호러",
+    "group": "액션·어드벤처"
   },
   {
     "platform": "ps",
@@ -861,16 +966,18 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "액션 RPG"
+    "genre": "액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "ps",
     "source": "PS",
-    "title": "파티널 판타지7 리버스",
+    "title": "파이널 판타지 7 리버스",
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "액션 RPG"
+    "genre": "액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "ps",
@@ -879,7 +986,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "턴제 JRPG"
+    "genre": "턴제 JRPG",
+    "group": "RPG"
   },
   {
     "platform": "ps",
@@ -888,7 +996,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "퍼즐 어드벤처"
+    "genre": "퍼즐 어드벤처",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "ps",
@@ -897,7 +1006,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "클리어",
     "recent": false,
-    "genre": "액션 RPG"
+    "genre": "액션 RPG",
+    "group": "RPG"
   },
   {
     "platform": "mobile",
@@ -906,7 +1016,8 @@ window.GAME_DATA = [
     "duration": "1년",
     "progress": "로터스 레이드",
     "recent": false,
-    "genre": "MORPG"
+    "genre": "MORPG",
+    "group": "MMORPG·MORPG"
   },
   {
     "platform": "mobile",
@@ -915,7 +1026,8 @@ window.GAME_DATA = [
     "duration": "2년",
     "progress": "-",
     "recent": false,
-    "genre": "수집형 RPG"
+    "genre": "수집형 RPG",
+    "group": "수집형 RPG"
   },
   {
     "platform": "mobile",
@@ -924,7 +1036,8 @@ window.GAME_DATA = [
     "duration": "3년",
     "progress": "스테이지 올 클리어",
     "recent": false,
-    "genre": "수집형 RPG"
+    "genre": "수집형 RPG",
+    "group": "수집형 RPG"
   },
   {
     "platform": "mobile",
@@ -933,7 +1046,8 @@ window.GAME_DATA = [
     "duration": "8년",
     "progress": "모든 스테이지 클리어 (카드 수집률 80%)",
     "recent": true,
-    "genre": "수집형 RPG"
+    "genre": "수집형 RPG",
+    "group": "수집형 RPG"
   },
   {
     "platform": "mobile",
@@ -942,7 +1056,8 @@ window.GAME_DATA = [
     "duration": "-",
     "progress": "1116 스테이지",
     "recent": false,
-    "genre": "매치 3 퍼즐"
+    "genre": "매치 3 퍼즐",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "mobile",
@@ -951,7 +1066,8 @@ window.GAME_DATA = [
     "duration": "2년",
     "progress": "-",
     "recent": false,
-    "genre": "보드 게임"
+    "genre": "보드 게임",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "mobile",
@@ -960,7 +1076,8 @@ window.GAME_DATA = [
     "duration": "5년",
     "progress": "3급",
     "recent": false,
-    "genre": "디지털 카드 게임"
+    "genre": "디지털 카드 게임",
+    "group": "덱빌딩·카드"
   },
   {
     "platform": "mobile",
@@ -969,7 +1086,8 @@ window.GAME_DATA = [
     "duration": "7년",
     "progress": "61",
     "recent": false,
-    "genre": "증강현실 수집형 RPG"
+    "genre": "증강현실 수집형 RPG",
+    "group": "수집형 RPG"
   },
   {
     "platform": "mobile",
@@ -978,7 +1096,8 @@ window.GAME_DATA = [
     "duration": "3년",
     "progress": "900",
     "recent": false,
-    "genre": "MMORPG"
+    "genre": "MMORPG",
+    "group": "MMORPG·MORPG"
   },
   {
     "platform": "mobile",
@@ -987,7 +1106,8 @@ window.GAME_DATA = [
     "duration": "1년",
     "progress": "-",
     "recent": false,
-    "genre": "경영 시뮬레이션"
+    "genre": "경영 시뮬레이션",
+    "group": "경영·생존"
   },
   {
     "platform": "mobile",
@@ -996,7 +1116,8 @@ window.GAME_DATA = [
     "duration": "1년",
     "progress": "모든 나메코 수집",
     "recent": false,
-    "genre": "방치형 육성 게임"
+    "genre": "방치형 육성 게임",
+    "group": "경영·생존"
   },
   {
     "platform": "mobile",
@@ -1005,7 +1126,8 @@ window.GAME_DATA = [
     "duration": "2개월",
     "progress": "선수단 92 OVR",
     "recent": true,
-    "genre": "야구 스포츠"
+    "genre": "야구 스포츠",
+    "group": "퍼즐·파티·스포츠"
   },
   {
     "platform": "mobile",
@@ -1014,7 +1136,8 @@ window.GAME_DATA = [
     "duration": "2년",
     "progress": "-",
     "recent": true,
-    "genre": "수집형 경영 RPG"
+    "genre": "수집형 경영 RPG",
+    "group": "수집형 RPG"
   }
 ];
 
