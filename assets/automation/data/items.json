@@ -1,0 +1,14 @@
+{
+  "baseAttack": 10,
+  "monsterDefense": 2,
+  "items": [
+    { "id": "SAMPLE_ITEM_001", "name": "수련용 단검", "type": "단검", "attack": 6, "option": null },
+    { "id": "SAMPLE_ITEM_002", "name": "청동 장검", "type": "장검", "attack": 12, "option": null },
+    { "id": "SAMPLE_ITEM_003", "name": "참나무 활", "type": "활", "attack": 10, "option": null },
+    { "id": "SAMPLE_ITEM_004", "name": "불꽃 장검", "type": "장검", "attack": 14, "option": { "kind": "fire", "value": 5 } },
+    { "id": "SAMPLE_ITEM_005", "name": "강철 도끼", "type": "도끼", "attack": 18, "option": null },
+    { "id": "SAMPLE_ITEM_006", "name": "은빛 창", "type": "창", "attack": 15, "option": null },
+    { "id": "SAMPLE_ITEM_007", "name": "바람 단검", "type": "단검", "attack": 9, "option": { "kind": "attack", "value": 3 } },
+    { "id": "SAMPLE_ITEM_008", "name": "수정 망치", "type": "망치", "attack": 13, "option": null }
+  ]
+}
